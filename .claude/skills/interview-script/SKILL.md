@@ -1,5 +1,5 @@
 ---
-name: spoken-script
+name: interview-script
 description: Turn written interview answers or STAR stories into a spoken script with natural filler, actor-style breath and pause marks, and bold emphasis, so it sounds like speech when read aloud. Use after interview-prep or star-stories when the user wants a script to rehearse, or asks for conversational filler, pauses or a delivery script. Never use on resume.md or a cover letter.
 ---
 
