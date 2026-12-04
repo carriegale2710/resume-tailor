@@ -1,6 +1,6 @@
-Top 15 entry-level interview questions below. They recur across Indeed, Headspace, and Michael Page guidance; behavioural questions matter more for entry-level because interviewers assess coachability, reliability, and transferable skills rather than depth of experience. [indeed](https://indeed.com/career-advice/interviewing/entry-level-interview-questions)
+## Top 15 most common interview questions
 
-## The 15 questions
+Top 15 entry-level interview questions below. They recur across Indeed, Headspace, and Michael Page guidance; behavioural questions matter more for entry-level because interviewers assess coachability, reliability, and transferable skills rather than depth of experience. [indeed](https://indeed.com/career-advice/interviewing/entry-level-interview-questions)
 
 | #   | Question                                                                 | What they test               | Prep angle                                                        |
 | --- | ------------------------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------- |
