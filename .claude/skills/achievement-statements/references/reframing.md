@@ -1,6 +1,6 @@
 # Reframing without inventing
 
-Reframing changes how a true fact is worded, not the fact. Every reframed bullet must still match `master/master-resume.md`. If the reframe needs a fact that is not recorded there, ask the user first.
+Reframing changes how a true fact is worded, not the fact. Every reframed bullet must still match `resume/master-resume.md`. If the reframe needs a fact that is not recorded there, ask the user first.
 
 Adapted from `matching-strategies.md` in [resume-tailoring-skill](https://github.com/varunr89/resume-tailoring-skill), MIT License, Copyright (c) 2025 Varun Ramesh.
 

@@ -17,14 +17,14 @@ Output: `applications/<company>-<role>/criteria.md` in the format below.
 5. **Tag** each criterion: `can` (skills, knowledge), `will` (motivation, attitude) or `fit` (values, attributes).
 6. **Evidence level.** Read the wording against `references/criteria-glossary.md`. "Proven record" needs documented outcomes; "awareness of" needs only familiarity.
 7. **Keywords.** Collect tools, methods, domain terms, certifications, licences and soft skills in the ad's exact wording, most frequent first.
-8. **Map** each criterion to evidence in `master/master-resume.md` and `master/stories.md`. Mark it `strong`, `weak` or `gap`.
+8. **Map** each criterion to evidence in `resume/master-resume.md` and `resume/stories.md`. Mark it `strong`, `weak` or `gap`.
 9. **Gap interview.** For each vital criterion marked `weak` or `gap`, run the gap interview in `master-resume` (`references/gap-interview.md`). Update the evidence level afterwards.
 10. **Gap options.** For each criterion still marked `gap`, give the user these options and record their choice:
     - **Cover letter:** say how they are closing the gap (a course, a project, how fast they learned something similar)
     - **Leave it out:** drop the resume slot, and give the space to a stronger criterion
     - **Weak match:** use the best `weak` evidence, worded honestly (see `achievement-statements`, `references/reframing.md`)
     - **Accept:** apply anyway, and prepare an honest interview answer
-11. **Risks.** List anything a reader might hold against the user for this role: overqualified, a career change, a date gap, missing work rights, a required clearance or citizenship, a required degree, years of experience well below the ask, location. For each, note how the application answers it. Use the terminology map in `research.md`, if it exists, for the organisation language.
+11. **Risks.** List anything a reader might hold against the user for this role: overqualified, a career change, a date gap, missing work rights, a required clearance or citizenship, a required degree, years of experience well below the ask, location. For each, note how the application answers it. Also flag red flags in the ad itself: unrealistic requirements, signs of high turnover, a reposted ad, several roles in one ad, or an internal posting. Use the terminology map in `research.md`, if it exists, for the organisation language.
 
 ## Output format
 
@@ -60,20 +60,17 @@ Output: `applications/<company>-<role>/criteria.md` in the format below.
 | --------- | --- | -------- | -------- | --- |
 
 ## Keywords (exact wording, most frequent first)
-
 - <keyword> (<times mentioned>)
 
 ## Organisation language
 
 ## Gaps
-
 | Criterion | Interviewed | Option chosen |
-| --------- | ----------- | ------------- |
+|---|---|---|
 
 ## Risks
-
 | Risk | How the application answers it |
-| ---- | ------------------------------ |
+|---|---|
 ```
 
 ## Rules

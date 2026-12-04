@@ -1,6 +1,6 @@
 ---
 name: achievement-statements
-description: Write or rewrite bullets as achievement statements (action verb + task + outcome or purpose, quantified when it adds value). Use for every resume experience, project and activity entry, and for supporting bullets in cover letters and selection criteria.
+description: Write or rewrite bullets as achievement statements (action verb + task + outcome or purpose, quantified when it adds value). Use when adding metrics or numbers to bullets, for every resume experience, project and activity entry, and for supporting bullets in cover letters and selection criteria.
 ---
 
 # Achievement statements

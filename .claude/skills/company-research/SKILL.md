@@ -29,7 +29,7 @@ Stop after about 6 searches. Quality beats volume.
 
 ## Hooks
 
-Finish with 2-4 hooks. A hook is a specific fact that connects to the user's motivations, values or experience in `master/master-resume.md`. For each, write what it is and why it matters to this user.
+Finish with 2-4 hooks. A hook is a specific fact that connects to the user's motivations, values or experience in `resume/master-resume.md`. For each, write what it is and why it matters to this user.
 
 Illustrative example, for a fictional company:
 
@@ -42,30 +42,21 @@ Illustrative example, for a fictional company:
 # <Company> research — <date>
 
 ## What they do
-
 ## Recent projects and news
-
 ## Awards
-
 ## Mission, values and culture
-
 ## Tech stack and practices
-
 ## Graduate program
-
 ## Contact person
 
 ## Terminology map
-
 | Common term | Their term | Source |
-| ----------- | ---------- | ------ |
+|---|---|---|
 
 ## Hooks for the cover letter
-
 1. <fact> — why it matters to the user: <link to their motivation or experience>
 
 ## Sources
-
 - [Title](URL) — accessed <date>
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: application-lint
-description: Check a resume, cover letter or selection criteria response against the UNSW checklists, and report errors and warnings. Use as the final step before exporting or sending any application document.
+description: Check a resume, cover letter or selection criteria response against the UNSW checklists, and report errors, warnings and missing job ad keywords (ATS keyword check). Use as the final step before exporting or sending any application document.
 ---
 
 # Application lint

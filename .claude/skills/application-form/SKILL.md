@@ -5,7 +5,7 @@ description: Write answers for the questions in an online application form (grad
 
 # Application form answers
 
-Input: the form's questions with any word or character limits (pasted, a screenshot, or a URL), `criteria.md`, `research.md`, `master/master-resume.md`, `master/stories.md`.
+Input: the form's questions with any word or character limits (pasted, a screenshot, or a URL), `criteria.md`, `research.md`, `resume/master-resume.md`, `resume/stories.md`.
 Output: `applications/<company>-<role>/form-answers.md`.
 
 A form answer is not a cover letter squeezed into a box. Answer exactly what the field asks, then stop.
@@ -59,7 +59,7 @@ Each answer goes in a plain code block so it pastes cleanly.
 
 ## Rules
 
-- Every fact must exist in `master/master-resume.md` or `master/stories.md`. Run the gap interview (`master-resume`) if a question needs evidence that is not recorded.
+- Every fact must exist in `resume/master-resume.md` or `resume/stories.md`. Run the gap interview (`master-resume`) if a question needs evidence that is not recorded.
 - Use a different story for each behavioural question where possible. If the form and a selection criteria response both need stories, do not reuse a main story.
 - Use `criteria.md` keywords in the ad's exact wording where they fit naturally.
 - Say gaps plainly ("The role asks for 2 years; I have 1 year of production work, plus...") without apologising.

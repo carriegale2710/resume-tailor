@@ -5,13 +5,13 @@ description: Shortlist the 2-4 portfolio case studies that best prove a role's c
 
 # Portfolio curator
 
-Inputs: `criteria.md`, `research.md`, `master/portfolio-index.md`.
+Inputs: `criteria.md`, `research.md`, `resume/portfolio-index.md`.
 Output: `applications/<company>-<role>/portfolio.md`.
 
 ## Build the index once
 
-If `master/portfolio-index.md` does not exist:
-1. Get the portfolio URL from `master/master-resume.md`, or ask the user.
+If `resume/portfolio-index.md` does not exist:
+1. Get the portfolio URL from `resume/master-resume.md`, or ask the user.
 2. Fetch the site and list each case study: title, link, one-line summary, skills and tools shown, outcome.
 3. If the site cannot be fetched, ask the user to list their case studies.
 
@@ -28,10 +28,10 @@ Reuse the index for every later application. Update it when the user adds work.
 
 Use when the user has a project with no case study, or a case study that only shows screens and not thinking.
 
-1. Gather the facts from `master/master-resume.md` and `master/stories.md`. Ask the user for anything the template needs that is not there: the problem, the options they considered, the results.
+1. Gather the facts from `resume/master-resume.md` and `resume/stories.md`. Ask the user for anything the template needs that is not there: the problem, the options they considered, the results.
 2. Draft it with `references/case-study-template.md`, emphasising what the target role values.
-3. Save it as `master/case-studies/<project-slug>.md`. The user publishes it on their site.
-4. Add it to `master/portfolio-index.md` once it is live, with its link.
+3. Save it as `resume/case-studies/<project-slug>.md`. The user publishes it on their site.
+4. Add it to `resume/portfolio-index.md` once it is live, with its link.
 
 To strengthen an existing case study, check it against the template's checklist and list what is missing, most important first.
 

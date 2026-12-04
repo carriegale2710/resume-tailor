@@ -5,8 +5,8 @@ description: Write or refresh the user's LinkedIn headline, About section, exper
 
 # LinkedIn profile
 
-Input: `master/master-resume.md`, `master/stories.md`, `master/portfolio-index.md` if it exists, and the kinds of roles the user is targeting.
-Output: `master/linkedin.md`, with one section per profile section, ready to paste.
+Input: `resume/master-resume.md`, `resume/stories.md`, `resume/portfolio-index.md` if it exists, and the kinds of roles the user is targeting.
+Output: `resume/linkedin.md`, with one section per profile section, ready to paste.
 
 LinkedIn is not tailored per application. Write it for the kind of role the user wants, using the words those ads use most, and in the profiles of people already in that role.
 
@@ -46,31 +46,24 @@ Write in first person. LinkedIn is the one place where that is normal.
 # LinkedIn profile — <date>
 
 ## Headline
-
 <text> (<n>/220)
 
 ## About
-
 <text> (<n>/2,600)
 
 ## Experience
-
 ### <Title> — <Organisation>
-
 <description>
 - <bullet>
 
 ## Skills
-
 Featured: <1>, <2>, <3>
 Others: <list>
 
 ## Featured
-
 1. <title> — <link> — <one-line caption>
 
 ## Settings to check
-
 - Custom URL
 - "Open to work": visible to recruiters only, if the user is currently employed. Set job titles, locations, start date and job types (graduate, internship, full-time)
 - Photo: a professional headshot, face filling most of the frame, good lighting

@@ -7,8 +7,8 @@ description: Build or update the user's master resume, selling points and STAR s
 
 Two files hold everything about the user. Every application is cut from them. Keep them current so the user can apply quickly when an opportunity appears.
 
-- `master/master-resume.md` - start from `templates/master-resume-template.md`
-- `master/stories.md` - start from `templates/stories-template.md`
+- `resume/master-resume.md` - start from `templates/master-resume-template.md`
+- `resume/stories.md` - start from `templates/stories-template.md`
 
 ## Building the master resume
 
@@ -49,8 +49,6 @@ For each significant achievement, write one STAR story in `stories.md`:
 
 Aim for 6-10 stories covering different skills. Draw from work, projects, study and volunteering.
 
-To write or review stories, use the `star-stories` skill.
-
 ## Gap interview
 
 When a job ad needs evidence that is not recorded here, follow `references/gap-interview.md`. It finds experience the user has but has not written down, and adds it here before any application uses it.
@@ -64,7 +62,7 @@ When asked to review or improve the master, list its gaps, most blocking first:
 - Skills with no proficiency, or no task that proves them
 - Selling points with no proof
 - Fewer than 6 stories, or a key skill with no story
-- Dates or titles that differ from `master/linkedin.md`
+- Dates or titles that differ from `resume/linkedin.md`
 - Work from the last 6 months not yet recorded
 
 Show the top 5. Let the user pick. Run `references/gap-interview.md` on each.
