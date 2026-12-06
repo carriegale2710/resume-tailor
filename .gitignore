@@ -16,3 +16,6 @@ copilot/
 .obsidian/
 Claude outputs/
 docs/research/
+# savepoint
+.claude/saves/
+.claude/savepoint.local.md
