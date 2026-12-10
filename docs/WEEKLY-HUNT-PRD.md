@@ -45,7 +45,7 @@ Software engineer, AI, and tech graduate roles. Matching role checklists: `tailo
 - Seniority: graduate, intern-to-grad, junior, or roles asking ≤2 years of experience.
 - Work type: full-time, graduate program or internship.
 - Salary floor: applied only where the ad states a salary. Ads with no salary pass.
-- Repeats: skip any job already in `applications/tracker.csv` or in `seen-jobs.csv`.
+- Repeats: skip any job already in `applications/tracker.csv` or in `seen-jobs.csv`, on the default branch or on any open `weekly/*` branch, so an unmerged PR does not cause duplicates.
 
 Filter values live in `master/search-criteria.md` in the private repo.
 
@@ -72,6 +72,8 @@ Spend cap: 300 Firecrawl credits per run.
 6. **Tie-break:** closing date soonest.
 
 User-shared links skip the hard filters (except Repeats), step 4 and step 5: each one is drafted outside the 10 + 2 cap, whatever its verdict, and flagged `you picked` (plus `skip` or unmet must-haves where they apply). Step 1 screening still applies.
+
+Work rights: `job-fit` keeps reading them as unknown. The wrapper has already applied the private work-rights filter, so a work-rights blocker alone does not stop an apply verdict in this run. The value itself never appears in `fit.md` or the PR.
 
 Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad screening) and `santifer/career-ops` (weighted scoring rubric). No code is copied without a licence check.
 
@@ -100,12 +102,12 @@ Local review uses the same layout: clone `resume-data` beside the tools repo and
 
 ### New files
 
-- An AGENTS.md change: agents may run `tailor.sh --unattended`, which never builds. The interactive `tailor.sh` and `build.sh` stay user-run only.
+- AGENTS.md changes: agents may run `tailor.sh --unattended`, which never builds; the interactive `tailor.sh` and `build.sh` stay user-run only. The "stop here on skip" rule gains one exception: a screened user-shared link is drafted even on skip.
 - An `--unattended` mode for `scripts/tailor.sh`: same steps and `set-status.sh` calls, plus a `humanize-prose` step on the cover letter before its `verify-claims` (the interactive flow does not run it yet). No prompts, no verify retry loop, and it stops before the docx build step. The weekly run calls it once per job, so the tailoring logic is not re-implemented.
 - An `unattended` argument for the skills that ask for approval (`resume-orchestrator`, `cover-letter`, `verify-claims`). With it, a skill applies only edits that use facts already in `master/`, never asks, and writes anything that needs the user (new facts, approvals, fixes for a failed check) to the job's gap questions instead. Without the argument, the skills behave exactly as now.
 - A small wrapper (`scripts/weekly-hunt.sh` or a `weekly-hunt` skill) for search, screening, ranking and the PR. It never runs `build.sh`.
 - `master/search-criteria.md`, `companies.md`, `seen-jobs.csv` in `resume-data`.
-- Tracker column `review_minutes`: added to the header that `new-application.sh` writes for a new tracker, and appended once to an existing tracker by a one-off migration.
+- Tracker column `review_minutes`: added to the header that `new-application.sh` writes for a new tracker, and appended once to an existing tracker by a one-off migration. `tracker-intake`'s fixed column count (now 15, already out of date) changes to keep every header column.
 
 ## PR layout
 
