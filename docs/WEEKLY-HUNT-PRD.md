@@ -73,7 +73,7 @@ Spend cap: 300 Firecrawl credits per run.
 
 User-shared links skip the hard filters (except Repeats), step 4 and step 5: each one is drafted outside the 10 + 2 cap, whatever its verdict, and flagged `you picked` (plus `skip` or unmet must-haves where they apply). Step 1 screening still applies.
 
-Work rights: `job-fit` keeps reading them as unknown. The wrapper has already applied the private work-rights filter, so a work-rights blocker alone does not stop an apply verdict in this run. The value itself never appears in `fit.md` or the PR.
+Work rights: for a job that passed the hard filters, the wrapper calls `job-fit` with a `rights-checked` argument. With it, `job-fit` marks a work-rights blocker clear, so it does not block an apply verdict. User-shared links skip the filter, so they get no argument and work rights stay unknown, as now. The private value is never passed to `job-fit` and never appears in `fit.md` or the PR.
 
 Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad screening) and `santifer/career-ops` (weighted scoring rubric). No code is copied without a licence check.
 
