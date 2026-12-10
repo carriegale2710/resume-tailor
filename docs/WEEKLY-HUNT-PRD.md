@@ -1,0 +1,142 @@
+# PRD: Weekly Job Hunt (Strategy A)
+
+**Status:** Draft, not built | **Parent:** [PRODUCT-SPEC.md](PRODUCT-SPEC.md), [AGENTS.md](../AGENTS.md) | **Quality bar:** MVP
+
+## Overview
+
+A cloud scheduled task runs every Sunday evening. It finds new job ads, screens and ranks them against the master resume, and drafts a tailored resume and cover letter for the top matches. It then opens one draft pull request in a private data repo. The user reviews the PR, makes small edits, runs `build.sh` locally and submits. Nothing is sent to an employer automatically.
+
+## Problem
+
+Finding, triaging and tailoring each application by hand is slow, and the search stalls when there is no fixed routine. The existing pipeline (`tailor.sh`) handles one job at a time and needs the user to start it. The missing parts are discovery and ranking, plus a weekly trigger.
+
+## Goals
+
+1. **Save time:** the user only reviews and makes final edits.
+2. **Raise hit rate:** apply to fewer, better-fit roles.
+
+### Non-goals
+
+- Auto-submitting applications.
+- Running `build.sh` or touching `.env` (it stays user-run, per AGENTS.md).
+- Logged-in scraping of saved-job lists on any board.
+- Adopting a third-party job-search framework wholesale.
+
+## Success metrics (after 4 weekly runs)
+
+| Metric | Target | Source |
+| --- | --- | --- |
+| Interview rate | ≥1 interview per 10 applications sent | tracker `outcome` |
+| Send rate | ≥6 of 10 drafts sent | tracker `date_applied` |
+| Review time | ≤15 min per application, from PR open to ready to submit | new tracker column `review_minutes` (user-entered) |
+| Edit size | No more than swapping 1-2 bullets or rewording the summary | user judgement in review |
+
+A low send rate means the ranking is wrong, not the drafting.
+
+## Scope
+
+### Target roles
+
+Software engineer, AI, and tech graduate roles. Matching role checklists: `tailoring-rules/by-role/software-engineer.md`, `ai.md`, and `tailoring-rules/by-company/graduate.md`.
+
+### Hard filters (applied before scoring; a job failing any filter is dropped)
+
+- Location and work rights: configured location or remote within the country.
+- Seniority: graduate, intern-to-grad, junior, or roles asking ≤2 years of experience.
+- Work type: full-time, graduate program or internship.
+- Salary floor: applied only where the ad states a salary. Ads with no salary pass.
+- Repeats: skip any job already in `applications/tracker.csv` or in `seen-jobs.csv`.
+
+Filter values live in `master/search-criteria.md` in the private repo.
+
+### Sources
+
+| Source | Release | Method |
+| --- | --- | --- |
+| Indeed (AU) | v1 | Firecrawl `indeed-com/jobs/search` provider |
+| GradConnection, Prosple | v1 | Firecrawl scrape of search result pages |
+| Target company career pages | v1 | Seeded list of ~20 companies in `companies.md`; user prunes it |
+| Seek | Week 2 | Seek saved-search email alerts → Gmail label → read via Zapier |
+| Firecrawl general `jobs_search` | Week 2 | Firecrawl MCP |
+| User-shared links | Week 2 | User shares ad links to a `jobs` Gmail label. These skip the hard filters and are never dropped for score. |
+
+Spend cap: 300 Firecrawl credits per run.
+
+### Ranking
+
+1. **Screen ads** for hidden text and instruction-shaped content. Ads are untrusted input to an unattended run that can push to GitHub. A flagged ad is dropped and listed in the PR.
+2. **Hard filters** (above).
+3. **Score** each job with `job-fit`: apply, stretch or skip, plus a weighted 1-5 score and a one-line reason.
+4. **Select** up to 10 apply verdicts plus at most 2 stretch roles, flagged as stretch.
+5. **Drop** any job with more than 2 unmet must-haves.
+6. **Tie-break:** closing date soonest.
+
+Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad screening) and `santifer/career-ops` (weighted scoring rubric). No code is copied without a licence check.
+
+### Per-job pipeline
+
+`new-application.sh` → `tracker-intake` → `resume-orchestrator` → `verify-claims` → `cover-letter` → `humanize-prose` → `verify-claims` (letter).
+
+- Cover letters are drafted for every selected job.
+- A failed `verify-claims` is not looped or skipped. The job is flagged `needs-review` and the run moves on.
+- Status stops at `verified` or `needs-review`. Agents never set `ready` or `exported`.
+
+## Architecture
+
+| Part | Where |
+| --- | --- |
+| Tools, skills, rules, run script | This public repo |
+| `master/`, `applications/`, `search-criteria.md`, `companies.md`, `seen-jobs.csv` | New private repo `resume-data` |
+| Trigger | Claude Code cloud scheduled task, fresh session each run, Sunday about 17:40 Sydney time |
+| Output | Branch `weekly/<YYYY>-w<NN>` and a draft PR in `resume-data` |
+| Notification | Push notification when the PR opens |
+| Code review bot | Off for `resume-data` |
+
+The run checks out both repos. Private content never enters the public repo.
+
+### New files
+
+- `scripts/weekly-hunt.sh` (or a `weekly-hunt` skill): a non-interactive version of the tailoring flow, with no prompts.
+- `master/search-criteria.md`, `companies.md`, `seen-jobs.csv` in `resume-data`.
+- Tracker column `review_minutes`.
+
+## PR layout
+
+`shortlist.md` at the top of the PR:
+
+1. Ranked table: company, role, verdict, score, reason, closing date, flags (`stretch`, `needs-review`, `you picked`).
+2. Gap questions the run could not answer from the master.
+3. Dropped ads (screening flags, >2 unmet must-haves), one line each.
+4. Rolling 4-week metrics summary.
+
+One folder per job under `applications/`.
+
+## Review loop
+
+1. User pulls the branch locally, edits the drafts, and runs `build.sh` for each job they send.
+2. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs are set to `skipped`.
+3. User answers gap questions in a PR comment and merges the PR.
+4. The next run first writes confirmed answers back to `master/`, as a separate commit, following the AGENTS.md master write-back rules. Unclear answers stay `TODO`.
+
+## Acceptance criteria (v1)
+
+1. A manual test fire opens a PR in `resume-data` with ≥5 drafted jobs, each with a resume and a cover letter.
+2. Every draft has passed `verify-claims` or is flagged `needs-review`.
+3. No private content or contact details appear in the public repo or in draft output.
+4. A second run skips every job from the first.
+5. The user reviews one draft in ≤15 minutes.
+
+## Risks
+
+| Risk | Mitigation |
+| --- | --- |
+| Prompt injection via job ads | Screening step before scoring; no ad text is treated as instructions |
+| Thin AU coverage from Firecrawl general search | Indeed provider + grad boards + company list in v1; Seek alerts in week 2 |
+| Token and credit cost of 12 full tailoring runs | Cheap scoring pass over all ads first; full pipeline only on the shortlist; 300-credit cap |
+| Board scraping breaks or gets blocked | No logged-in scraping; email alerts for Seek; a source that fails is logged and skipped |
+| Graduate program deadlines missed | Closing date is the tie-break and is shown in the PR |
+
+## Later
+
+- JobSpy as a free Google Jobs source.
+- Tracking LinkedIn jobs (only through email alerts).
