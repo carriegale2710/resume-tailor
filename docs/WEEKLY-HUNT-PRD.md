@@ -120,7 +120,7 @@ One folder per job under `applications/`.
 ## Review loop
 
 1. User pulls the branch locally and edits the drafts.
-2. For each edited job, the user re-runs `verify-claims` on the resume (status reset to `tailored` first) and on the cover letter (cover letter status reset to `drafted` first), as `tailor.sh` already does before each check. A failing draft is fixed and checked again until it passes. Only then does the user run `build.sh` for each job they send.
+2. For each job the user will send that was edited or carries a `needs-review` note, the user re-runs `verify-claims` on the resume (status reset to `tailored` first) and on the cover letter (cover letter status reset to `drafted` first), as `tailor.sh` already does before each check. A failing draft is fixed and checked again until it passes. Only then does the user run `build.sh` for each job they send.
 3. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs keep their status and get `outcome` = `not sent`.
 4. User commits the edited drafts and tracker values in the `resume-data` checkout and pushes them to the PR branch, so the merge includes them.
 5. User answers gap questions in a PR comment and merges the PR.
