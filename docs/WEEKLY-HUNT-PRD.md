@@ -66,12 +66,12 @@ Spend cap: 300 Firecrawl credits per run.
 
 1. **Screen ads** for hidden text and instruction-shaped content. Ads are untrusted input to an unattended run that can push to GitHub. A flagged ad is dropped and listed in the PR.
 2. **Hard filters** (above).
-3. **Score** each job with `job-fit`: apply, stretch or skip, plus a weighted 1-5 score and a one-line reason.
+3. **Score** each job with `job-fit`: apply, stretch or skip, plus a weighted 1-5 score and a one-line reason. Each candidate is first staged as `applications/.candidates/<slug>/job-description.md`, so `job-fit` gets its normal input and writes `fit.md` there. The dot folder keeps candidates out of `tailor.sh`'s `applications/*/` glob and out of the tracker. Selected jobs get a real folder from `new-application.sh`, with the staged `job-description.md` and `fit.md` moved in. The staging folder is deleted at the end of the run; every candidate is logged in `seen-jobs.csv`.
 4. **Drop** any job with more than 2 unmet must-haves, before selection, so the shortlist backfills from the next eligible job.
 5. **Select** up to 10 apply verdicts plus at most 2 stretch roles, flagged as stretch.
 6. **Tie-break:** closing date soonest.
 
-User-shared links skip steps 2, 4 and 5: each one is drafted outside the 10 + 2 cap, whatever its verdict, and flagged `you picked` (plus `skip` or unmet must-haves where they apply). Step 1 screening still applies.
+User-shared links skip the hard filters (except Repeats), step 4 and step 5: each one is drafted outside the 10 + 2 cap, whatever its verdict, and flagged `you picked` (plus `skip` or unmet must-haves where they apply). Step 1 screening still applies.
 
 Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad screening) and `santifer/career-ops` (weighted scoring rubric). No code is copied without a licence check.
 
@@ -100,11 +100,12 @@ Local review uses the same layout: clone `resume-data` beside the tools repo and
 
 ### New files
 
+- An AGENTS.md change: agents may run `tailor.sh --unattended`, which never builds. The interactive `tailor.sh` and `build.sh` stay user-run only.
 - An `--unattended` mode for `scripts/tailor.sh`: same steps and `set-status.sh` calls, plus a `humanize-prose` step on the cover letter before its `verify-claims` (the interactive flow does not run it yet). No prompts, no verify retry loop, and it stops before the docx build step. The weekly run calls it once per job, so the tailoring logic is not re-implemented.
 - An `unattended` argument for the skills that ask for approval (`resume-orchestrator`, `cover-letter`, `verify-claims`). With it, a skill applies only edits that use facts already in `master/`, never asks, and writes anything that needs the user (new facts, approvals, fixes for a failed check) to the job's gap questions instead. Without the argument, the skills behave exactly as now.
 - A small wrapper (`scripts/weekly-hunt.sh` or a `weekly-hunt` skill) for search, screening, ranking and the PR. It never runs `build.sh`.
 - `master/search-criteria.md`, `companies.md`, `seen-jobs.csv` in `resume-data`.
-- Tracker column `review_minutes`.
+- Tracker column `review_minutes`: added to the header that `new-application.sh` writes for a new tracker, and appended once to an existing tracker by a one-off migration.
 
 ## PR layout
 
@@ -124,7 +125,7 @@ One folder per job under `applications/`.
 3. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs keep their status and get `outcome` = `not sent`.
 4. User commits the edited drafts and tracker values in the `resume-data` checkout and pushes them to the PR branch, so the merge includes them.
 5. User answers gap questions in a PR comment and merges the PR.
-6. The next run turns the answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each edit in `shortlist.md` as file, section, old, new, and puts them in a separate commit on the PR branch. Merging the PR is the user's confirmation; reverting that commit rejects the edits. Nothing reaches `master/` on the main branch without that merge. Unclear answers stay `TODO`.
+6. The next run turns the answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each edit in `shortlist.md` as file, section, old, new, and puts them in a separate commit on the PR branch. Merging the PR is the user's confirmation; reverting that commit rejects the edits. Nothing reaches `master/` on the main branch without that merge. Unclear answers stay `TODO`. If the user reverts that commit, every draft in the PR is reset (resume to `tailored`, cover letter to `drafted`) and must pass `verify-claims` against the accepted master before `build.sh`.
 
 ## Acceptance criteria (v1)
 
