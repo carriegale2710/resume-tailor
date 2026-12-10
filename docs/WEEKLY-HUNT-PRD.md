@@ -107,7 +107,7 @@ Local review uses the same layout: clone `resume-data` beside the tools repo and
 - An `unattended` argument for the skills that ask for approval (`resume-orchestrator`, `cover-letter`, `verify-claims`). With it, a skill applies only edits that use facts already in `master/`, never asks, and writes anything that needs the user (new facts, approvals, fixes for a failed check) to the job's gap questions instead. Without the argument, the skills behave exactly as now.
 - A small wrapper (`scripts/weekly-hunt.sh` or a `weekly-hunt` skill) for search, screening, ranking and the PR. It never runs `build.sh`.
 - `master/search-criteria.md`, `companies.md`, `seen-jobs.csv` in `resume-data`.
-- Tracker column `review_minutes`: added to the header that `new-application.sh` writes for a new tracker, and appended once to an existing tracker by a one-off migration. `tracker-intake`'s fixed column count (now 15, already out of date) changes to keep every header column.
+- Tracker column `review_minutes`: added to the header that `new-application.sh` writes for a new tracker, with an empty field in every new row it appends, and appended once to an existing tracker by a one-off migration. `tracker-intake`'s fixed column count (now 15, already out of date) changes to keep every header column.
 
 ## PR layout
 
