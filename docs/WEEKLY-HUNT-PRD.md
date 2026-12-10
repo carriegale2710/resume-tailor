@@ -58,7 +58,7 @@ Filter values live in `master/search-criteria.md` in the private repo.
 | Target company career pages | v1 | Seeded list of ~20 companies in `companies.md`; user prunes it |
 | Seek | Week 2 | Seek saved-search email alerts → Gmail label → read via Zapier |
 | Firecrawl general `jobs_search` | Week 2 | Firecrawl MCP |
-| User-shared links | Week 2 | User shares ad links to a `jobs` Gmail label. These skip the hard filters and are never dropped for score. |
+| User-shared links | Week 2 | User shares ad links to a `jobs` Gmail label. These skip the hard filters and ranking step 5; a shared link with more than 2 unmet must-haves is drafted and flagged, not dropped. |
 
 Spend cap: 300 Firecrawl credits per run.
 
@@ -68,7 +68,7 @@ Spend cap: 300 Firecrawl credits per run.
 2. **Hard filters** (above).
 3. **Score** each job with `job-fit`: apply, stretch or skip, plus a weighted 1-5 score and a one-line reason.
 4. **Select** up to 10 apply verdicts plus at most 2 stretch roles, flagged as stretch.
-5. **Drop** any job with more than 2 unmet must-haves.
+5. **Drop** any job with more than 2 unmet must-haves. User-shared links are exempt: they are drafted and flagged instead.
 6. **Tie-break:** closing date soonest.
 
 Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad screening) and `santifer/career-ops` (weighted scoring rubric). No code is copied without a licence check.
@@ -78,8 +78,8 @@ Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad s
 `new-application.sh` → `tracker-intake` → `resume-orchestrator` → `verify-claims` → `cover-letter` → `humanize-prose` → `verify-claims` (letter).
 
 - Cover letters are drafted for every selected job.
-- A failed `verify-claims` is not looped or skipped. The job is flagged `needs-review` and the run moves on.
-- Status stops at `verified` or `needs-review`. Agents never set `ready` or `exported`.
+- A failed `verify-claims` is not looped or skipped. The job keeps status `tailored` (or cover letter status `drafted`), gets a `needs-review` note in the tracker `notes` column, and the run moves on.
+- Only the existing status set is used (`pending` -> `tailored` -> `verified`; `ready` and `exported` stay with `build.sh`). `needs-review` is a flag, not a status. Agents never set `ready` or `exported`.
 
 ## Architecture
 
@@ -96,7 +96,8 @@ The run checks out both repos. Private content never enters the public repo.
 
 ### New files
 
-- `scripts/weekly-hunt.sh` (or a `weekly-hunt` skill): a non-interactive version of the tailoring flow, with no prompts.
+- An `--unattended` mode for `scripts/tailor.sh`: same steps and `set-status.sh` calls, no prompts, no verify retry loop, and it stops before the docx build step. The weekly run calls it once per job, so the tailoring logic is not re-implemented.
+- A small wrapper (`scripts/weekly-hunt.sh` or a `weekly-hunt` skill) for search, screening, ranking and the PR. It never runs `build.sh`.
 - `master/search-criteria.md`, `companies.md`, `seen-jobs.csv` in `resume-data`.
 - Tracker column `review_minutes`.
 
@@ -114,14 +115,14 @@ One folder per job under `applications/`.
 ## Review loop
 
 1. User pulls the branch locally, edits the drafts, and runs `build.sh` for each job they send.
-2. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs are set to `skipped`.
+2. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs keep their status and get `outcome` = `not sent`.
 3. User answers gap questions in a PR comment and merges the PR.
-4. The next run first writes confirmed answers back to `master/`, as a separate commit, following the AGENTS.md master write-back rules. Unclear answers stay `TODO`.
+4. The next run turns the answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each edit in `shortlist.md` as file, section, old, new, and puts them in a separate commit on the PR branch. Merging the PR is the user's confirmation; reverting that commit rejects the edits. Nothing reaches `master/` on the main branch without that merge. Unclear answers stay `TODO`.
 
 ## Acceptance criteria (v1)
 
 1. A manual test fire opens a PR in `resume-data` with ≥5 drafted jobs, each with a resume and a cover letter.
-2. Every draft has passed `verify-claims` or is flagged `needs-review`.
+2. Every draft has passed `verify-claims` or carries a `needs-review` note.
 3. No private content or contact details appear in the public repo or in draft output.
 4. A second run skips every job from the first.
 5. The user reviews one draft in ≤15 minutes.
