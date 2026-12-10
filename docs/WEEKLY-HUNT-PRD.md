@@ -92,11 +92,12 @@ Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad s
 | Notification | Push notification when the PR opens |
 | Code review bot | Off for `resume-data` |
 
-The run checks out both repos. Private content never enters the public repo.
+The run clones this repo, then clones `resume-data` beside it and symlinks its `master/` and `applications/` into the tools repo root. Both paths are already gitignored in the tools repo, so the existing scripts (`tailor.sh`, `new-application.sh`, `build.sh`) work unchanged and every write lands in `resume-data`. The run commits and pushes only from the `resume-data` checkout. Private content never enters the public repo.
 
 ### New files
 
 - An `--unattended` mode for `scripts/tailor.sh`: same steps and `set-status.sh` calls, no prompts, no verify retry loop, and it stops before the docx build step. The weekly run calls it once per job, so the tailoring logic is not re-implemented.
+- An `unattended` argument for the skills that ask for approval (`resume-orchestrator`, `cover-letter`, `verify-claims`). With it, a skill applies only edits that use facts already in `master/`, never asks, and writes anything that needs the user (new facts, approvals, fixes for a failed check) to the job's gap questions instead. Without the argument, the skills behave exactly as now.
 - A small wrapper (`scripts/weekly-hunt.sh` or a `weekly-hunt` skill) for search, screening, ranking and the PR. It never runs `build.sh`.
 - `master/search-criteria.md`, `companies.md`, `seen-jobs.csv` in `resume-data`.
 - Tracker column `review_minutes`.
@@ -114,10 +115,11 @@ One folder per job under `applications/`.
 
 ## Review loop
 
-1. User pulls the branch locally, edits the drafts, and runs `build.sh` for each job they send.
-2. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs keep their status and get `outcome` = `not sent`.
-3. User answers gap questions in a PR comment and merges the PR.
-4. The next run turns the answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each edit in `shortlist.md` as file, section, old, new, and puts them in a separate commit on the PR branch. Merging the PR is the user's confirmation; reverting that commit rejects the edits. Nothing reaches `master/` on the main branch without that merge. Unclear answers stay `TODO`.
+1. User pulls the branch locally and edits the drafts.
+2. For each edited job, the user re-runs `verify-claims` (status reset to `tailored`, as `tailor.sh` already does before each check) on the resume and cover letter. A failing draft is fixed and checked again until it passes. Only then does the user run `build.sh` for each job they send.
+3. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs keep their status and get `outcome` = `not sent`.
+4. User answers gap questions in a PR comment and merges the PR.
+5. The next run turns the answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each edit in `shortlist.md` as file, section, old, new, and puts them in a separate commit on the PR branch. Merging the PR is the user's confirmation; reverting that commit rejects the edits. Nothing reaches `master/` on the main branch without that merge. Unclear answers stay `TODO`.
 
 ## Acceptance criteria (v1)
 
