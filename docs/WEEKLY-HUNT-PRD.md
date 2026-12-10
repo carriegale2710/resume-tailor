@@ -92,7 +92,9 @@ Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad s
 | Notification | Push notification when the PR opens |
 | Code review bot | Off for `resume-data` |
 
-The run clones this repo, then clones `resume-data` beside it and symlinks its `master/` and `applications/` into the tools repo root. Both paths are already gitignored in the tools repo, so the existing scripts (`tailor.sh`, `new-application.sh`, `build.sh`) work unchanged and every write lands in `resume-data`. The run commits and pushes only from the `resume-data` checkout. Private content never enters the public repo.
+The run clones this repo, then clones `resume-data` beside it and symlinks its `master/` and `applications/` into the tools repo root. The current `.gitignore` entries `master/` and `applications/` match directories only, and git treats a symlink as a file, so v1 adds `master` and `applications` (no trailing slash) to `.gitignore`. The existing scripts (`tailor.sh`, `new-application.sh`, `build.sh`) then work unchanged and every write lands in `resume-data`. The run commits and pushes only from the `resume-data` checkout. Private content never enters the public repo.
+
+Local review uses the same layout: clone `resume-data` beside the tools repo and create the same two symlinks once. `build.sh` then reads the default `applications/tracker.csv` through the link, with no `TRACKER` override.
 
 ### New files
 
