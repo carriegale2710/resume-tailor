@@ -38,7 +38,7 @@ Folder name: lowercase with hyphens, for example `applications/atlassian-graduat
 
 - **`status`:** build stage only (`pending`, `tailored`, `verified`, `ready`, `exported`). Set it with `scripts/set-status.sh`; never set `ready` or `exported`.
 - **`outcome`:** applied, interview, offer, rejected or withdrawn. Edit the row's `outcome` directly; leave `status` alone. Set `date_applied` once, when the application is submitted, and keep it on later outcome changes. `source` holds the method (portal, email, referral (name), speculative).
-- **Follow up:** no column. Derive it as about 2 weeks after `closing_date`, or after `date_applied` when `closing_date` is empty.
+- **Follow up:** no column. Derive it only for rows with `outcome` applied (submitted, awaiting a reply): about 2 weeks after `date_applied`, or after `closing_date` when `date_applied` is empty. None for interview, offer, rejected or withdrawn, or when `outcome` is empty. The user can clear or reschedule one.
 
 Update the row whenever the outcome changes. When the user asks what is due, list the rows whose closing or follow-up date has passed or falls within 3 days.
 

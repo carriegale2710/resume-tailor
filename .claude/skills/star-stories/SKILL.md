@@ -23,6 +23,7 @@ Run in this order. Write to `master/` only after the user confirms each edit.
 
 - **Input:** `master/stories.md` (may not exist), `master/master-resume.md`, `master/case-studies/*.md`, `master/narrative-notes.md`, `master/skills-inventory.csv`, `master/tags.md`, and `criteria.md` if present.
 - **Action, both modes:** Re-check each existing story's `Source`. Flag any story whose source heading or bullet is gone or changed, and offer to update it.
+- **Action, both modes:** Before building the table, list stories with no `Status` field and ask the user to classify each as ready or draft. Treat any story not confirmed ready as draft.
 - **Action, coverage mode:** Build the theme list:
   - Generic: problem solving, teamwork, conflict or disagreement, leadership or initiative, failure or mistake, learning something fast, tight deadline, acting on feedback, explaining tech to non-tech people, customer or user focus.
   - Role-specific: 1-2 themes per target summary variant in `master/tags.md` (for example "shipped a feature end to end" for `dev`). Add any theme the user or the current `criteria.md` names.
@@ -68,7 +69,7 @@ Tick each item for every new or changed story:
 - [ ] Result states an outcome. Numbers appear only if in `metrics-log.csv`, using Safe wording where the row needs it.
 - [ ] `Shows` lists 2-4 skills, matching wording in `skills-inventory.csv` where one exists.
 - [ ] `Tags` uses bullet tags from `master/tags.md` only.
-- [ ] Failure and feedback stories have `Learned` filled in (check before the confirmed write).
+- [ ] Failure and feedback stories marked `ready` have `Learned` filled in (check before the confirmed write). A `draft` may keep `Learned` as `TODO`.
 - [ ] `Status` is `ready` only if no `TODO` remains.
 - [ ] NDA work uses generic wording for client, tools and project type, with no client name or figure, unless the NDA note records a confirmed exception.
 - [ ] Nothing from master section 6 or `archive.md` is used. Nothing from `narrative-notes.md` is copied word for word.

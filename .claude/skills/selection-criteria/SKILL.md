@@ -27,7 +27,7 @@ Copy every criterion exactly, as `##` headings. Add `###` sub-headings only wher
 
 ## 2. Plan before writing
 
-First ask the user which stories in `master/stories.md` are drafts and which are ready, then set `Status: ready` or `Status: draft` on every story (a story with a `TODO` or a blank Situation, Task, Action or Result stays draft, even if the user calls it ready). Use only `Status: ready` stories; offer to finish a needed draft with `star-stories`. For a story with an `NDA` note, use generic wording with no client name or figure, unless the NDA note records an exception the user confirmed. Master section 6 restrictions still apply.
+First ask the user which stories in `master/stories.md` are drafts and which are ready. Keep the classifications local; show each `Status` edit (file, story, old, new) and write only what the user confirms, per master write-back in `AGENTS.md`. Unconfirmed stories count as draft. A story with a `TODO` or a blank Situation, Task, Action or Result stays draft, even if the user calls it ready. Use only `Status: ready` stories; offer to finish a needed draft with `star-stories`. For a story with an `NDA` note, use generic wording with no client name or figure, unless the NDA note records an exception the user confirmed. Master section 6 restrictions still apply.
 
 List every criterion. For each, pick the best ready story and supporting items from the resume. Draw from all parts of the resume: work, projects, study, volunteering. Avoid using the same main story for two criteria. If a criterion has no good evidence, ask the user before writing.
 
