@@ -4,7 +4,7 @@
 
 ## Overview
 
-A local scheduled task runs every Sunday evening on the user's computer. It finds new job ads, screens and ranks them against the master resume, and drafts a tailored resume and cover letter for the top matches. It writes the drafts to `applications/` and a ranked shortlist file, then notifies the user. The user reviews the shortlist, makes small edits, runs `build.sh` and submits. Nothing is sent to an employer automatically, and no resume data leaves the computer except the job searches themselves.
+A local scheduled task runs every Sunday evening on the user's computer. It finds new job ads, screens and ranks them against the master resume, and drafts a tailored resume and cover letter for the top matches. It writes the drafts to `applications/` and a ranked shortlist file, then notifies the user. The user reviews the shortlist, makes small edits, runs `build.sh` and submits. Nothing is sent to an employer automatically. No private file is sent to any service other than the model session that reads it.
 
 ## Problem
 
@@ -89,11 +89,13 @@ Design borrowed from `ai-job-search-dev/ai-job-search` (veto-first ranking, ad s
 
 | Part | Where |
 | --- | --- |
-| Tools, skills, rules, run script | This repo, committed |
+| Tools, skills, rules, run script | This repo (public), committed |
 | `master/` (incl. `search-criteria.md`, `companies.md`), `applications/` (incl. `seen-jobs.csv`, shortlists) | This repo's local checkout, gitignored as now |
 | Trigger | Claude desktop app scheduled task on the user's computer, Sunday about 17:40 Sydney time |
 | Output | Job folders in `applications/` and `applications/shortlist-<YYYY>-w<NN>.md` |
 | Notification | Desktop notification when the run finishes |
+
+This repo is public, so the `master/` and `applications/` lines in `.gitignore` are the only thing keeping resume data out of it. The `.gitignore` comment says never to remove them, and acceptance criterion 3 tests them.
 
 The run works in the user's existing checkout, so the existing scripts (`tailor.sh`, `new-application.sh`, `build.sh`) work unchanged. It never commits or pushes anything. The shortlist is a file, not a folder, so `tailor.sh`'s `applications/*/` glob does not pick it up.
 
@@ -127,13 +129,13 @@ One folder per job under `applications/`.
 3. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs keep their status and get `outcome` = `not sent`.
 4. User answers gap questions under each question in the shortlist.
 5. The next run turns those answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each one in the new shortlist as file, section, old, new, with an unticked checkbox, and writes nothing to `master/`. Unclear answers stay `TODO`.
-6. The user ticks the edits they confirm. The run after that applies only ticked edits, before any drafting, after copying each file it changes to `master/.backups/<date>/` (the master is not under git). Drafts are therefore always checked against a confirmed master.
+6. The user ticks the edits they confirm. Each edit has an id. Before drafting, every run applies every ticked edit, from any shortlist, that is not yet in `master/applied-edits.csv` (shortlist, edit id, date), then records it there. A missed or repeated run therefore neither skips nor doubles an edit. Each changed file is first copied to `master/.backups/<date>/`, since the master is not under git. New drafts are checked against the confirmed master; drafts already sent are not redone.
 
 ## Acceptance criteria (v1)
 
 1. A manual run of the scheduled task writes a shortlist and ≥5 drafted jobs, each with a resume and a cover letter.
 2. Every draft has passed `verify-claims` or carries a `needs-review` note.
-3. The run commits nothing, and no private content or contact details appear in draft output.
+3. The run commits nothing: `git check-ignore` matches `master/master-resume.md` and `applications/seen-jobs.csv`, and `git status` is clean after a run. No private content or contact details appear in draft output.
 4. A second run skips every job from the first.
 5. The user reviews one draft in ≤15 minutes.
 
