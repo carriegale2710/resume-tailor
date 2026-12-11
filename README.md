@@ -65,14 +65,14 @@ flowchart TD
 
 ### Tech stack
 
-| Layer               | Tool                                               |
-| ------------------- | -------------------------------------------------- |
-| Orchestration       | Bash (Git Bash on Windows)                         |
-| Tracker edits       | gawk (quote-aware CSV)                             |
-| Drafting and checks | Claude Code skills (`.claude/skills/`)             |
-| Export              | Pandoc, Word reference templates                   |
-| State               | Markdown, `applications/tracker.csv`, git          |
-| CI                  | GitHub Actions                                     |
+| Layer               | Tool                                      |
+| ------------------- | ----------------------------------------- |
+| Orchestration       | Bash (Git Bash on Windows)                |
+| Tracker edits       | gawk (quote-aware CSV)                    |
+| Drafting and checks | Claude Code skills (`.claude/skills/`)    |
+| Export              | Pandoc, Word reference templates          |
+| State               | Markdown, `applications/tracker.csv`, git |
+| CI                  | GitHub Actions                            |
 
 ### Design decisions
 
@@ -294,7 +294,8 @@ Summary-variant and add-on tags, and what each tag covers, live in `master/tags.
 - `AGENTS.md` holds the canonical rules. `CLAUDE.md` points to it.
 - `.claude/skills/` holds the skills as plain Markdown.
 - Skill order: `tracker-intake`, `job-fit`, `resume-orchestrator`, `verify-claims`, then optionally `cover-letter` and `interview-prep`.
-- General application skills were copied from `job-application-agent` and adapted. No plugin install is needed; `AGENTS.md` notes leftover conventions.
+- `.claude/` is the single source of the skills and the `job-hunter` agent. In a clone they load automatically; no plugin install is needed. `AGENTS.md` notes conventions left from the skills' `job-application-agent` origin.
+- `.claude/` is also published as the repo-specific `resume-tailor` plugin, for reuse in another workspace with this repo's layout. See [.claude/README.md](.claude/README.md).
 
 **Tools without file access:** paste `AGENTS.md` into the instructions and upload only the skill, master and job description needed. Never upload `master/metrics-log.csv`, `master/narrative-notes.md` or `master/archive.md` to tools you do not control.
 
@@ -320,15 +321,19 @@ bash tests/run-all.sh
 ## Repository structure
 
 ```
-master-master/
+resume-tailor/
 ├── README.md
 ├── AGENTS.md                      # canonical agent rules (edit this)
 ├── CLAUDE.md                      # one line: @AGENTS.md
 ├── ISSUES.md                      # open repo issues
 ├── .env.example                   # placeholder header values; copy to .env
-├── .claude/
+├── .claude-plugin/marketplace.json # lists the resume-tailor plugin (source ./.claude)
+├── .claude/                       # plugin root
+│   ├── .claude-plugin/plugin.json # plugin name and version
+│   ├── README.md                  # plugin README
 │   ├── settings.json              # denies Read on .env, registers the block-secrets hook
 │   ├── hooks/block-secrets.sh     # PreToolUse: blocks tool calls that name .env
+│   ├── agents/job-hunter.md       # end-to-end application agent
 │   └── skills/                    # <skill-name>/SKILL.md
 ├── .github/workflows/tests.yml
 ├── applications/                  # tracker.csv, archive/, one YYYY-MM-company-role/ folder per application
