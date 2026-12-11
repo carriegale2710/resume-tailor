@@ -1,6 +1,6 @@
 # Changelog
 
-Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). No versions tagged yet.
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
@@ -12,7 +12,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). No ver
 
 - `resume` plugin folder moved to `plugins/resume-tailor/`; `fit-check` replaced by `job-fit`. Stories are used only once marked `Status: ready` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
 
-## [0.2.0]
+## [0.2.0] - 2026-12-11
 
 ### Fixed
 
@@ -115,3 +115,4 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). No ver
 - Build and PDF export regression tests expanded.
 - `build.sh` strips every lowercase-kebab tag, not a fixed list.
 - Docx tests use throwaway verified `TRACKER`; real tracker untouched.
+
