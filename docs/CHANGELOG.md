@@ -2,15 +2,26 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+> Agents: this file records what changed and when; `DECISIONS.md` records why a choice was made. State the change only. Put reasons, rejected options and rules in `DECISIONS.md`. Do not duplicate one in the other.
+
 ## [Unreleased]
 
 ### Added
 
-- `resume` plugin 1.5.0: new skills `tracker-intake`, `job-fit`, `resume-import`, `star-stories`, `resume-drafter`, `verify-claims` and `resume-orchestrator`, plus a common interview questions reference for `interview-prep` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
+- `resume-tailor` plugin published from this repo: `.claude/` is the plugin root (`.claude/.claude-plugin/plugin.json`), listed by `.claude-plugin/marketplace.json` with `"source": "./.claude"`. Install: `/plugin install resume-tailor --marketplace carriegale2710/master-resume`.
+- Upstream history (`skills-library`, now merged here): `resume` plugin 1.5.0 added skills `tracker-intake`, `job-fit`, `resume-import`, `star-stories`, `resume-drafter`, `verify-claims` and `resume-orchestrator`, plus a common interview questions reference for `interview-prep` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
 
 ### Changed
 
-- `resume` plugin folder moved to `plugins/resume-tailor/`; `fit-check` replaced by `job-fit`. Stories are used only once marked `Status: ready` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
+- `.claude/` is now the single source of the skills and the `job-hunter` agent; they are no longer kept in `skills-library`. Newer upstream versions were merged in ([#34](https://github.com/carriegale2710/skills-library/pull/34)); the rules kept are recorded in `DECISIONS.md`.
+- `humanize-prose`: saves only on user approval and hands off to `verify-claims` after the final edit is confirmed.
+- `resume-orchestrator` allows `build.sh --md-only`; the docx build stays banned.
+- `resume-drafter` uses a quantified bullet only when its metrics row is not Estimate, Projection or Self-reported, unless the user says the evidence is ready.
+- Upstream history (`skills-library`, now merged here): `fit-check` replaced by `job-fit` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
+
+### Removed
+
+- `resume-tailor-plugin/`: the comparison copy of the upstream plugin, now merged into `.claude/`.
 
 ## [0.2.0] - 2026-12-11
 
@@ -20,9 +31,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Add a `portfolio/` folder in root for project case study drafts.
+- Add star stories doc to most common behavioural interview questions.
 - `job-fit` skill: quick triage after `tracker-intake`. Marks each must-have met, partly or not met against the master and gives an apply, stretch or skip verdict in `fit.md`.
 - Templates: `linkedin-profile.md`, `github-profile.md`, `project-case-study.md`, `portfolio-about-me.md`, `cold-email.md`, `follow-up-email.md`, `linkedin-dm.md`. Each carries the master source-of-truth, privacy and placeholder rules in a header comment.
-- Master write-back (`AGENTS.md`): facts the user confirms in any skill's questions go to `master/` (resume, metrics log, skills inventory, `stories.md`) first, per confirmed edit.
+- Master write-back added to `AGENTS.md`.
 - `humanize-prose` skill strips AI patterns from cover letters.
 - `humanize-prose` refuses `resume.md`; edits wording only, adds no facts.
 - `build.sh` exports `cover-letter.md`: needs `cover_letter_status` `verified`, keeps line breaks, uses `templates/cover-letter-reference.docx` if present, else `templates/reference.docx`, leaves resume status alone.
@@ -35,7 +48,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `build.sh` accepts status `exported` and asks "Re-export? This will overwrite your previous export." before rebuilding.
 - A resume build also offers the `cover-letter.md` in the same folder (own `verified` gate and y/N prompt).
-- Cover letter build now sets `cover_letter_status` to `exported`; `set-status.sh <folder> exported cover` allows it. Resume status stays untouched.
+- Cover letter build sets `cover_letter_status` to `exported`; `set-status.sh <folder> exported cover` allows it.
 - Renamed `templates/reference.docx` to `templates/resume-reference.docx`.
 - `resume-orchestrator`, `tailor.sh` and docs call `job-ad-decoder`, `application-lint`, `achievement-statements`, `cover-letter` and `interview-prep`.
 
@@ -44,6 +57,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `set-status.sh`, `build.sh` now need gawk; CI installs it.
 - `set-status.sh` prints `<column> <status>: <folder>`.
 - `test-docx-output-dir.sh` folded into `test-docx-export.sh`.
+- `set-status.sh` validates the status with one `case` on the column name (was two branches).
+- `build.sh` cover-letter handling is one `cov` flag derived from the file name, replacing the three `$cover` conditionals and the cover-only template branch.
 - Master resume updated using the repo's tailoring skills.
 
 ### Removed
@@ -59,6 +74,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `tailor.sh` status read is quote-aware too; test 11 covers it.
 - Cover-letter verify now checks `cover-letter.md` and uses `cover_letter_status` (reset to `drafted`, then `verified`), not the resume `status`. `build.sh` can now export a letter verified through `tailor.sh`.
 - Inconsistencies in `master/master-resume.md`.
+- `README.md` checked against `scripts/`, skills and the spec: script details, gate wording, design decision reasons and tracker column list corrected. Plugin commands and the marketplace entry (with the GitHub handle) were removed from `README.md` and `.claude/settings.json`.
 
 ## [0.1.0] - 2026-10-29
 
@@ -92,7 +108,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Resume skills follow evidence rules in `AGENTS.md`.
 - Renamed `role` folder to `industry`.
 - Contact details moved out of repo and agent view.
-- Moved `skills/` to `.claude/skills/` so Claude Code loads skills directly; updated paths in docs and tests.
+- Moved `skills/` to `.claude/skills/`; updated paths in docs and tests.
 - Breaking: master sections 7-10 gone; docs and skills read side files.
 - Universal checklist path now `checklists/universal-checklist.md`.
 - `scripts/tailor.sh` now has 6 steps: new `resume-orchestrator` skill replaces the template, `resume-drafter` and `resume-ats-optimizer` steps and runs `verify-claims` itself; step 4 skips a row already `verified`.
@@ -103,7 +119,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
-- `scripts/link-skills.sh`, its test and CI step, no longer needed.
+- `scripts/link-skills.sh`, its test and CI step.
 - PDF export (`--pdf`, WeasyPrint), `templates/style.css` and `tests/test-pdf-export.sh`.
 - Breaking: `${RESUME_LINKS}` gone; old drafts print it literally.
 
@@ -115,4 +131,3 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Build and PDF export regression tests expanded.
 - `build.sh` strips every lowercase-kebab tag, not a fixed list.
 - Docx tests use throwaway verified `TRACKER`; real tracker untouched.
-
