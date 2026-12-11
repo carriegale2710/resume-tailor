@@ -31,7 +31,6 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Add a `portfolio/` folder in root for project case study drafts.
 - Add star stories doc to most common behavioural interview questions.
 - `job-fit` skill: quick triage after `tracker-intake`. Marks each must-have met, partly or not met against the master and gives an apply, stretch or skip verdict in `fit.md`.
 - Templates: `linkedin-profile.md`, `github-profile.md`, `project-case-study.md`, `portfolio-about-me.md`, `cold-email.md`, `follow-up-email.md`, `linkedin-dm.md`. Each carries the master source-of-truth, privacy and placeholder rules in a header comment.

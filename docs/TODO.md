@@ -20,9 +20,7 @@ Order: decide P1 before the rename fix, and P2 before the `ready` fix.
 
 ### P2. Handle `skip` in `scripts/tailor.sh` as a gate: log it or block it?
 
-- **Blocks:** README check (`ready` bug, `skip` gate).
-- **Recommendation:** Log it with `verify_skipped`, as the spec plans. Then accept `ready` at `scripts/build.sh:54`.
-- **Why this order:** Fixing the `ready` bug first would widen the unguarded status check.
+- **Decided:** Keep `skip` and log each use as `verify_skipped` (`docs/PRODUCT-SPEC.md` Risks). Logging is planned work and does not block the `ready` fix at `scripts/build.sh:54`.
 
 ### P3. Add a deny rule so agents cannot set `ready` or `exported`?
 
@@ -37,7 +35,8 @@ Order: decide P1 before the rename fix, and P2 before the `ready` fix.
 ### P5. One Claude session per skill, or bundle skills in one session?
 
 - **Blocks:** README check (open question).
-- **Recommendation:** Keep one per skill, as now. Close the issue.
+- **Today:** mixed. `resume-orchestrator` runs `verify-claims` in its own session and `tailor.sh` step 4 then skips a `verified` row (`docs/PRODUCT-SPEC.md` Risks).
+- **Recommendation:** Keep separate sessions per skill and record that as the rule. Close the issue.
 
 ### P6. `docs/research/2026-10-29-master-resume.md`: untrack the file or drop the `.gitignore` rule?
 
