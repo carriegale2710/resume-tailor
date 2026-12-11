@@ -37,8 +37,8 @@ Folder name: lowercase with hyphens, for example `applications/atlassian-graduat
 `applications/tracker.csv` lists every application (one row per folder; `id` is the folder name). Never create `tracker.md`.
 
 - **`status`:** build stage only (`pending`, `tailored`, `verified`, `ready`, `exported`). Set it with `scripts/set-status.sh`; never set `ready` or `exported`.
-- **`outcome`:** applied, interview, offer, rejected or withdrawn. Edit the row's `outcome` and `date_applied` directly; leave `status` alone. `source` holds the method (portal, email, referral (name), speculative).
-- **Follow up:** no column. Derive it as about 2 weeks after `closing_date`.
+- **`outcome`:** applied, interview, offer, rejected or withdrawn. Edit the row's `outcome` directly; leave `status` alone. Set `date_applied` once, when the application is submitted, and keep it on later outcome changes. `source` holds the method (portal, email, referral (name), speculative).
+- **Follow up:** no column. Derive it as about 2 weeks after `closing_date`, or after `date_applied` when `closing_date` is empty.
 
 Update the row whenever the outcome changes. When the user asks what is due, list the rows whose closing or follow-up date has passed or falls within 3 days.
 
