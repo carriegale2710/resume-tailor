@@ -18,7 +18,7 @@ Found by checking the README against `scripts/`, `.claude/skills/` and the spec.
 
 - [ ] privacy: `.claude/README.md` and `CHANGELOG.md` now print the GitHub handle in install lines. Conflicts with the ticked privacy decision above (2026-11-04). Keep or remove.
 - [ ] stale: repo renamed to `carriegale2710/resume-tailor` (old name redirects). Update install lines in `.claude/README.md` and `CHANGELOG.md`; run `git remote set-url origin git@github.com:carriegale2710/resume-tailor.git`.
-- [ ] test: plugin install. `/plugin marketplace add ./`, then `/plugin install resume-tailor@resume-tailor` (outside this clone, or skills load twice). Then `git add -A` and commit.
+- [ ] test: plugin install. `/plugin marketplace add ./`, then `/plugin install resume-tailor@resume-tailor` (outside this clone, or skills load twice). Use the absolute path of this clone instead of `./` in the marketplace command, since `./` points at the other working directory. Then run `git status`, confirm no personal file (such as a root `TODO.md`) is listed, then `git add -A` and commit.
 - [ ] stale: `job-hunter` agent Tracker section still describes `tracker.md` columns; step 10 runs `docx-export`. Point to `applications/tracker.csv` + `set-status.sh`; export via user-run `build.sh`.
 
 ## Repo scan, 2026-12-11

@@ -10,17 +10,13 @@ See `ISSUES.md` for open repo issues.
 
 Decide these before working on the issues they block. Recommendations are proposals, not decisions. When decided, move the entry to `DECISIONS.md` (Final) with the date and reason.
 
-Order: decide P1 before the rename fix, and P2 before the `ready` fix.
+Order: decide P1 before the rename fix.
 
 ### P1. Keep the GitHub handle in install lines?
 
 - **Where:** `.claude/README.md` and `CHANGELOG.md`.
 - **Blocks:** Plugin merge follow-ups (privacy, rename).
 - **Recommendation:** Keep. Install needs `owner/repo` and the repo is public. Amend the 2026-11-04 privacy decision to allow install lines only.
-
-### P2. Handle `skip` in `scripts/tailor.sh` as a gate: log it or block it?
-
-- **Decided:** Keep `skip` and log each use as `verify_skipped` (`docs/PRODUCT-SPEC.md` Risks). Logging is planned work and does not block the `ready` fix at `scripts/build.sh:54`.
 
 ### P3. Add a deny rule so agents cannot set `ready` or `exported`?
 
