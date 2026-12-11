@@ -18,7 +18,7 @@ Check, in order:
    Project entries must carry no dates or years (master section 4 rule). Flag any project date, except a work-in-progress marker the master supports.
 6. **Leftovers.** No tag names, variant labels, or "(see Metrics Log)" notes.
 7. **Banned content.** No referees or "references available upon request". No salary unless the ad asked.
-8. **Length.** Estimate the page count. Over two pages is a FAIL: list what to cut. Between one and two pages is allowed: suggest cuts that would bring it to one page.
+8. **Length.** Estimate the page count. For a resume or cover letter, over two pages is a FAIL: list what to cut; between one and two pages is allowed: suggest cuts that would bring it to one page. For a selection-criteria response, FAIL only if it exceeds a length limit the employer set (check `criteria.md` and `job-description.md`); no two-page cap.
 
 Output: PASS or FAIL, then a numbered list of issues with the file line, the problem, and a suggested fix. Do not silently edit; propose changes unless the user asks you to apply them. Never invent evidence to make a claim pass: ask the user, or cut the claim.
 

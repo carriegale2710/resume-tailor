@@ -17,12 +17,6 @@ Clone the repo and follow [Setup](../README.md#setup). Claude Code loads the ski
 Install it to reuse the skills in another workspace that has the same layout:
 
 ```text
-/plugin install resume-tailor --marketplace carriegale2710/master-resume
-```
-
-On older Claude Code versions:
-
-```text
 /plugin marketplace add carriegale2710/resume-tailor
 /plugin install resume-tailor@resume-tailor
 ```

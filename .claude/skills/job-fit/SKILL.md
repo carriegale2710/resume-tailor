@@ -15,7 +15,7 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
 
 1. List every must-have the posting marks "required", "essential", "must have", "minimum qualifications" or "you will have". Repetition alone does not make a must-have; skip anything marked preferred, desirable, optional or nice to have. Merge only true near-duplicates. Count every must-have for the verdict; show at most 10 in the table, most important first.
 2. For each, find the strongest master bullet or story that proves it:
-   - **Met:** a master bullet or story shows it directly.
+   - **Met:** a master bullet or a `Status: ready` story shows it directly. A `Status: draft` story is not evidence.
    - **Partly:** related or weaker evidence in a master bullet or story (adjacent tool, smaller scope).
    - **Not met:** no master evidence. A skill only in the inventory with no bullet counts as not met.
    For Met and Partly, the Proof cell quotes a short excerpt of the bullet or story, even when another row uses the same one.
@@ -25,7 +25,7 @@ Keep it fast: no gap interview, no research, no drafting. `job-ad-decoder` does 
    - **Stretch:** no blockers clear-fail, and met + partly cover at least half.
    - **Skip:** a blocker clearly fails, or fewer than half are met or partly met.
    The user decides. The verdict is a recommendation only.
-5. With a verdict, report it first, then the top 1-2 reasons. For apply or stretch, end with one question: "Anyone at `<company>` you could ask for a referral? I can draft the message."
+5. With a verdict, report it first, then the top 1-2 reasons. For apply or stretch, if no folder was given, ask the user to create one (`bash scripts/new-application.sh company-role`) and save the ad as `job-description.md` before any `resume-orchestrator` handoff. End with one question: "Anyone at `<company>` you could ask for a referral? I can draft the message."
 
 ## Output format
 

@@ -7,7 +7,7 @@ description: Write a one-page tailored cover letter (job ad, speculative, follow
 
 A cover letter complements the resume. It answers can you do the job, will you do the job, and will you fit in. It is the main place to show motivation - why this company, why this role - which is often what decides who gets an interview.
 
-Inputs: `criteria.md`, `research.md`, `resume.md`, `resume/master-resume.md`, `resume/stories.md`.
+Inputs: `criteria.md`, `research.md`, `resume.md`, `master/master-resume.md`, `master/stories.md`.
 Outputs: `cover-letter.md` (format below, ready for `docx-export`) and `email.md`.
 
 ## 1. Pick the letter type
