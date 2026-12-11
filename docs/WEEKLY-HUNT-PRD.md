@@ -45,7 +45,7 @@ Software engineer, AI, and tech graduate roles. Matching role checklists: `tailo
 - Seniority: graduate, intern-to-grad, junior, or roles asking ≤2 years of experience.
 - Work type: full-time, graduate program or internship.
 - Salary floor: applied only where the ad states a salary. Ads with no salary pass.
-- Repeats: skip any job already in `applications/tracker.csv` or in `applications/seen-jobs.csv`.
+- Repeats: skip any job already in `applications/tracker.csv` or in `applications/seen-jobs.csv`. The match key is company + role title + location, lower-cased with punctuation stripped, so the same ad on two boards or under a new URL is still a repeat.
 
 Filter values live in `master/search-criteria.md`, which is gitignored with the rest of `master/`.
 
@@ -66,7 +66,7 @@ Spend cap: 300 Firecrawl credits per run.
 
 1. **Screen ads** for hidden text and instruction-shaped content. Ads are untrusted input to an unattended run that can write files and call tools. A flagged ad is dropped and listed in the shortlist.
 2. **Hard filters** (above).
-3. **Score** each job with `job-fit`: apply, stretch or skip, plus a one-line reason. `job-fit` gets one small change: `fit.md` adds a line `Counts: N met, N partly, N not met` covering every must-have, since its table shows at most 10. The wrapper reads that line for step 4 and computes a 1-5 score from it: start at 5, subtract 1 per not met and 0.5 per partly, floor at 1. Within each verdict, jobs rank by score. Each candidate is first staged as `applications/.candidates/<slug>/job-description.md`, so `job-fit` gets its normal input and writes `fit.md` there. The dot folder keeps candidates out of `tailor.sh`'s `applications/*/` glob and out of the tracker. Selected jobs get a real folder from `new-application.sh`, with the staged `job-description.md` and `fit.md` moved in. The staging folder is deleted at the end of the run; every candidate is logged in `applications/seen-jobs.csv`.
+3. **Score** each job with `job-fit`: apply, stretch or skip, plus a one-line reason. `job-fit` gets one small change: `fit.md` adds a line `Counts: N met, N partly, N not met` covering every must-have, since its table shows at most 10. The wrapper reads that line to apply the step 4 drop rule and to compute a 1-5 score: start at 5, subtract 1 per not met and 0.5 per partly, floor at 1. Within each verdict, jobs rank by score. Each candidate is first staged as `applications/.candidates/<slug>/job-description.md`, so `job-fit` gets its normal input and writes `fit.md` there. The dot folder keeps candidates out of `tailor.sh`'s `applications/*/` glob and out of the tracker. Selected jobs get a real folder from `new-application.sh`, with the staged `job-description.md` and `fit.md` moved in. The staging folder is deleted at the end of the run; every candidate is logged in `applications/seen-jobs.csv`.
 4. **Drop** any job with more than 2 unmet must-haves, before selection, so the shortlist backfills from the next eligible job.
 5. **Select** up to 10 apply verdicts plus at most 2 stretch roles, flagged as stretch.
 6. **Tie-break:** closing date soonest.
@@ -128,14 +128,14 @@ One folder per job under `applications/`.
 2. For each job the user will send that was edited or carries a `needs-review` note, the user re-runs `verify-claims` on the resume (status reset to `tailored` first) and on the cover letter (cover letter status reset to `drafted` first), as `tailor.sh` already does before each check. A failing draft is fixed and checked again until it passes. Only then does the user run `build.sh` for each job they send.
 3. User fills `date_applied`, `outcome` and `review_minutes`. Unsent jobs keep their status and get `outcome` = `not sent`.
 4. User answers gap questions under each question in the shortlist.
-5. The next run turns those answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each one in the new shortlist as file, section, old, new, with an unticked checkbox, and writes nothing to `master/`. Unclear answers stay `TODO`.
-6. The user ticks the edits they confirm. Each edit has an id. Before drafting, every run applies every ticked edit, from any shortlist, that is not yet in `master/applied-edits.csv` (shortlist, edit id, date), then records it there. A missed or repeated run therefore neither skips nor doubles an edit. Each changed file is first copied to `master/.backups/<date>/`, since the master is not under git. New drafts are checked against the confirmed master; drafts already sent are not redone.
+5. The next run turns those answers into proposed master edits, following the AGENTS.md master write-back rules. It lists each one in the new shortlist as file, section, old, new, with an unticked checkbox, and writes nothing to `master/`. New text comes only from the user's own answer, never from ad text. Unclear answers stay `TODO`.
+6. The user ticks the edits they confirm. Each edit has an id. Before drafting, every run applies, through the `master-resume` skill, every ticked edit, from any shortlist, that is not yet in `master/applied-edits.csv` (shortlist, edit id, date), then records it there. A missed or repeated run therefore neither skips nor doubles an edit. Each changed file is first copied to `master/.backups/<date>/`, since the master is not under git. New drafts are checked against the confirmed master; drafts already sent are not redone.
 
 ## Acceptance criteria (v1)
 
 1. A manual run of the scheduled task writes a shortlist and ≥5 drafted jobs, each with a resume and a cover letter.
 2. Every draft has passed `verify-claims` or carries a `needs-review` note.
-3. The run commits nothing: `git check-ignore` matches `master/master-resume.md` and `applications/seen-jobs.csv`, and `git status` is clean after a run. No private content or contact details appear in draft output.
+3. The run commits nothing: `git check-ignore` matches `master/master-resume.md` and `applications/seen-jobs.csv`, and `git status` is clean after a run. Drafts contain nothing from master section 6, `metrics-log.csv` (beyond its safe wording), `narrative-notes.md` or `archive.md`, and contact details stay as `${...}` placeholders, per AGENTS.md.
 4. A second run skips every job from the first.
 5. The user reviews one draft in ≤15 minutes.
 
