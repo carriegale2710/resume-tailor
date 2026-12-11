@@ -25,7 +25,7 @@ Run these steps in order. Skip a step only when its output exists and is current
 8. **Portfolio** - `portfolio-curator` writes `portfolio.md`, if the user has a portfolio and the role values one.
 9. **Lint** - `application-lint` on every document, with `--keywords criteria.md` for the resume. Fix every ERROR. Report remaining WARNs to the user.
 10. **Export** - `docx-export` for the resume, cover letter and selection criteria response.
-11. **Track** - add or update the application's row in `applications/tracker.md` (format below).
+11. **Track** - update the application's row in `applications/tracker.csv` with `bash scripts/set-status.sh <folder> <status>`. Never create `tracker.md` or a second tracker. Never set `ready` or `exported`.
 12. **Interview** - only when the user gets an interview. `interview-prep` writes `interview-prep.md`.
 
 Folder name: lowercase with hyphens, for example `applications/atlassian-graduate-software-engineer/`.
@@ -34,7 +34,7 @@ Folder name: lowercase with hyphens, for example `applications/atlassian-graduat
 
 ## Tracker
 
-`applications/tracker.md` (alternatively, use `tracker.csv` or `tracker.xslx`) lists every application, newest first:
+`applications/tracker.md` (or `tracker.csv`) lists every application, newest first:
 
 ```markdown
 | Company | Role | Folder | Closing | Applied | Method | Status | Follow up | Notes |

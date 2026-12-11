@@ -18,7 +18,6 @@ Output: `applications/<company>-<role>/selection-criteria.md`.
 <response>
 
 ## <Criterion 2>
-
 ### <sub-heading, only if the criterion has distinct parts>
 
 <response>
@@ -28,19 +27,21 @@ Copy every criterion exactly, as `##` headings. Add `###` sub-headings only wher
 
 ## 2. Plan before writing
 
-List every criterion. For each, pick the best story from `master/stories.md` and supporting items from the resume. Prefer `Status: ready` stories; flag any `draft` story used. Draw from all parts of the resume: work, projects, study, volunteering. Avoid using the same main story for two criteria. If a criterion has no good evidence, ask the user before writing.
+First ask the user which stories in `master/stories.md` are drafts and which are ready, then set `Status: ready` or `Status: draft` on every story (a story with a `TODO` stays draft). Use only `Status: ready` stories; offer to finish a needed draft with `star-stories`. For a story with an `NDA` note, use generic wording with no client name or figure.
+
+List every criterion. For each, pick the best ready story and supporting items from the resume. Draw from all parts of the resume: work, projects, study, volunteering. Avoid using the same main story for two criteria. If a criterion has no good evidence, ask the user before writing.
 
 ## 3. Write each response in 3 parts
 
 1. **Overview.** One sentence stating where you acquired the criterion.
-2. **Evidence.** One STAR story: Situation (where), Task (the problem), Action (what you did), Result (how effective, with numbers). Optionally add 2-4 achievement-statement bullets with further evidence.
+2. **Evidence.** One STAR story: Situation (where), Task (the problem), Action (what you did), Result (how effective, with numbers unless the story has an `NDA` note). Optionally add 2-4 achievement-statement bullets with further evidence.
 3. **Link.** One sentence linking your capability to the position's tasks at this organisation.
 
 Pitch the evidence to the wording, using `../job-ad-decoder/references/criteria-glossary.md`. "Proven record" and "demonstrated" need documented outcomes; "awareness of" needs only familiarity.
 
 ## Example
 
-Criterion: _Demonstrated effective problem-solving ability_
+Criterion: *Demonstrated effective problem-solving ability*
 
 > My problem-solving capacity has been applied in consulting competitions and research projects.
 >

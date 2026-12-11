@@ -4,7 +4,7 @@ Top 15 entry-level interview questions below. They recur across Indeed, Headspac
 
 | #   | Question                                                                 | What they test               | Prep angle                                                        |
 | --- | ------------------------------------------------------------------------ | ---------------------------- | ----------------------------------------------------------------- |
-| 1   | Tell me about yourself.                                                  | Communication, relevance     | 60–90 seconds: education/work → relevant skills → why this role   |
+| 1   | Tell me about yourself.                                                  | Communication, relevance     | about 2 minutes: education/work → relevant skills → why this role   |
 | 2   | Why do you want this job?                                                | Role fit, preparation        | Connect job duties to your skills and goals                       |
 | 3   | Why do you want to work here?                                            | Research, genuine interest   | Name one company-specific fact: product, mission, growth, culture |
 | 4   | What are your strengths?                                                 | Self-awareness, evidence     | Pick 2–3 strengths; give one short example each                   |
@@ -18,7 +18,7 @@ Top 15 entry-level interview questions below. They recur across Indeed, Headspac
 | 12  | How do you handle feedback?                                              | Coachability                 | Give example of receiving feedback, changing approach, improving  |
 | 13  | What do you know about our company?                                      | Preparation                  | 3 facts: what they do, who they serve, why relevant to you        |
 | 14  | Where do you see yourself in five years?                                 | Direction, retention risk    | Realistic growth path aligned to role, not “your CEO”             |
-| 15  | What are your salary expectations?                                       | Market awareness             | Give researched range; defer detail if early-stage interview      |
+| 15  | What are your salary expectations?                                       | Market awareness             | Ask for their budgeted range first; give researched range only if pressed |
 
 Sources converge on these core themes: introduction, motivation, company knowledge, strengths/weaknesses, goals, behavioural “tell me about a time” questions, salary, and closing questions. [indeed](https://indeed.com/career-advice/interviewing/entry-level-interview-questions)
 
@@ -49,4 +49,4 @@ Always bring 2–3. Strong options:
 
 ## Australia-specific note
 
-For Australian entry-level roles, expect availability, right-to-work status, and sometimes notice period. Salary expectations are more common in later rounds; check comparable Australian roles before naming a range. [headspace.org](https://headspace.org.au/explore-topics/for-young-people/common-job-interview-questions/)
+General guidance (not from a cited source): Australian entry-level interviews may ask about availability, right-to-work status and notice period, and salary tends to come up in later rounds. Before naming a salary range, check comparable Australian roles.

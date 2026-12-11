@@ -5,7 +5,7 @@ description: Prepare for an interview from an application's criteria, research a
 
 # Interview prep
 
-Input: `criteria.md`, `research.md`, the documents sent (`resume.md`, `cover-letter.md`, `selection-criteria.md`), `resume/stories.md`, and any interview details from the user.
+Input: `criteria.md`, `research.md`, the documents sent (`resume.md`, `cover-letter.md`, `selection-criteria.md`), `master/stories.md`, and any interview details from the user.
 Output: `applications/<company>-<role>/interview-prep.md`.
 
 Ask once: "What do you know about the interview? Format, length, who is on the panel, any technical test?"
@@ -13,7 +13,7 @@ Ask once: "What do you know about the interview? Format, length, who is on the p
 ## Steps
 
 1. **Likely questions.** For each vital criterion, write 1-2 behavioural questions ("Tell me about a time you...") and, for `can` criteria, 1 technical question. Add the usual openers: "Tell me about yourself", "Why this role?", "Why us?", "What do you know about us?", "Where do you see yourself in 5 years?" Pull further common questions from `references/most-common-interview-questions.md`.
-2. **Match a story.** For each question, pick the best story from `stories.md`. Use each story at most twice. If no story fits, run the gap interview (`master-resume`, `references/gap-interview.md`) and add the new story to `stories.md` first.
+2. **Match a story.** For each question, pick the best story from `stories.md`. Skip questions that need no example (salary: use step 9). First ask the user which stories are drafts and which are ready, then set `Status: ready` or `Status: draft` on every story (a story with a `TODO` stays draft). Use only `Status: ready` stories. A draft story is not usable yet: if it is the best match, offer to complete it with `star-stories` first. Use each story at most twice. If no story fits, run the gap interview (`master-resume`, `references/gap-interview.md`) and add the new story to `stories.md` first. If the user cannot give an example, leave the question uncovered and say so; do not invent evidence.
 3. **Answer outlines.** Give each story as 4 short STAR lines, not a script. The user says it in their own words. Action is the longest part, and is what the user did, not the team. Aim for 90 seconds to 2 minutes per answer. For each story also note a 60-second version (for follow-ups) and a 15-second one-liner (for "give me an example").
 4. **Gaps.** For each `gap` in `criteria.md`, outline an honest answer: what they have that is closest, and how they would learn the rest. Never suggest claiming the skill.
 5. **Know what you sent.** List every claim in the sent documents that the panel may probe, with the story behind it.
@@ -84,7 +84,7 @@ Ask once: "What do you know about the interview? Format, length, who is on the p
 
 ## Rules
 
-- Every story and claim must already exist in `resume/master-resume.md` or `resume/stories.md`.
+- Every story and claim must already exist in `master/master-resume.md` or `master/stories.md`.
 - Answers are outlines. Do not write word-for-word scripts.
 - Offer a practice round: ask one question at a time, then give feedback on structure (did it follow STAR, end with a result, and link back to the role).
 - Remind the user to send a short thank-you email within a day of the interview.
