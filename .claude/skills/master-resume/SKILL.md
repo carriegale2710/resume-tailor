@@ -7,8 +7,8 @@ description: Build or update the user's master resume, selling points and STAR s
 
 Two files hold everything about the user. Every application is cut from them. Keep them current so the user can apply quickly when an opportunity appears.
 
-- `resume/master-resume.md` - start from `templates/master-resume-template.md`
-- `resume/stories.md` - start from `templates/stories-template.md`
+- `master/master-resume.md` - start from `templates/master-resume-template.md`
+- `master/stories.md` - start from `templates/stories-template.md`. If `resume/stories.md` exists from an earlier version, move it: `mkdir -p master && git mv resume/stories.md master/stories.md` (or `mv`).
 
 ## Building the master resume
 

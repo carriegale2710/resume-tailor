@@ -343,4 +343,4 @@ master-master/
 └── docs/                          # PRODUCT-SPEC.md, research/
 ```
 
-Local only (gitignored): `.env`, `TODO.md`, `copilot/`, `.copilot/`, `.obsidian/`.
+Local only (gitignored): `.env`, `copilot/`, `.copilot/`, `.obsidian/`.

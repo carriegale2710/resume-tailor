@@ -5,7 +5,7 @@ description: Prepare for an interview from an application's criteria, research a
 
 # Interview prep
 
-Input: `criteria.md`, `research.md`, the documents sent (`resume.md`, `cover-letter.md`, `selection-criteria.md`), `resume/stories.md`, and any interview details from the user.
+Input: `criteria.md`, `research.md`, the documents sent (`resume.md`, `cover-letter.md`, `selection-criteria.md`), `master/stories.md`, and any interview details from the user.
 Output: `applications/<company>-<role>/interview-prep.md`.
 
 Ask once: "What do you know about the interview? Format, length, who is on the panel, any technical test?"
@@ -84,7 +84,7 @@ Ask once: "What do you know about the interview? Format, length, who is on the p
 
 ## Rules
 
-- Every story and claim must already exist in `resume/master-resume.md` or `resume/stories.md`.
+- Every story and claim must already exist in `master/master-resume.md` or `master/stories.md`.
 - Answers are outlines. Do not write word-for-word scripts.
 - Offer a practice round: ask one question at a time, then give feedback on structure (did it follow STAR, end with a result, and link back to the role).
 - Remind the user to send a short thank-you email within a day of the interview.
