@@ -42,7 +42,7 @@ Only from the user's own recollection, and only with their agreement:
 - **Lower bound.** They recall "about 120" → "100+". Round down, not up.
 - **Frequency × time.** They recall "around 5 a week for 8 months" → "150+".
 
-Record every estimate in `resume/master-resume.md` as an estimate, with how it was worked out, so the user can explain it at interview.
+Record every estimate in `master/master-resume.md` as an estimate, with how it was worked out, so the user can explain it at interview.
 
 ## Do not
 

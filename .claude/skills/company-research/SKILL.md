@@ -29,7 +29,7 @@ Stop after about 6 searches. Quality beats volume.
 
 ## Hooks
 
-Finish with 2-4 hooks. A hook is a specific fact that connects to the user's motivations, values or experience in `resume/master-resume.md`. For each, write what it is and why it matters to this user.
+Finish with 2-4 hooks. A hook is a specific fact that connects to the user's motivations, values or experience in `master/master-resume.md`. For each, write what it is and why it matters to this user.
 
 Illustrative example, for a fictional company:
 

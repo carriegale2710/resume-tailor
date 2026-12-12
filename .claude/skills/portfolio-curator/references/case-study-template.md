@@ -64,7 +64,7 @@ Lead with the problem and the users, not the course code. Say "requirements" and
 ## Checklist
 
 - [ ] Your part is clear, separate from the team's
-- [ ] Every fact and number is in `resume/master-resume.md`
+- [ ] Every fact and number is in `master/master-resume.md`
 - [ ] Results are quantified, or the case study says why they could not be. With no outcome metric, give scope instead: entities, routes, screens, tests, test coverage
 - [ ] Key decisions show reasons, not just the steps
 - [ ] Confidential data is blurred, and the user has permission to show client work
