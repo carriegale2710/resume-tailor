@@ -8,7 +8,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `resume-tailor` plugin publication (pending: `.claude/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` are not in the repo yet). Planned: `.claude/` as the plugin root, listed by the marketplace file with `"source": "./.claude"`. Install once added: `/plugin install resume-tailor --marketplace carriegale2710/master-resume`.
+- `resume-tailor` plugin: `.claude/` is the plugin root (`.claude/.claude-plugin/plugin.json`), listed by `.claude-plugin/marketplace.json` with `"source": "./.claude"`. Install: `/plugin marketplace add carriegale2710/resume-tailor`, then `/plugin install resume-tailor@resume-tailor`.
 - Upstream history (`skills-library`, now merged here): `resume` plugin 1.5.0 added skills `tracker-intake`, `job-fit`, `resume-import`, `star-stories`, `resume-drafter`, `verify-claims` and `resume-orchestrator`, plus a common interview questions reference for `interview-prep` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
 
 ### Changed

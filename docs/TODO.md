@@ -42,7 +42,7 @@ Order: decide P1 before the rename fix.
 ## Later
 
 - [/] Create a skill for writing up project entries in resume project sections and case studies based off a project repository ( update portfolio-curator or replace with custom skill)
-- [ ] update the example-master/ and example/applications/ to match updated local gitignored folders
+- [ ] update the master-example/ and applications-example/ to match updated local gitignored folders
 
 ## Brain dump / Ideas / questions to think about
 
