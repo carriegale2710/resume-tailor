@@ -3,8 +3,8 @@
 *.tmp
 *.log
 
-# personal scratch pad
-TODO.md
+# personal scratch pad (root only; docs/TODO.md is tracked)
+/TODO.md
 
 # personal resume data - never remove: this repo is public
 master/ 
