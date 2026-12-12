@@ -7,7 +7,7 @@ description: Turn written interview answers or STAR stories into a spoken script
 
 ## Scope
 
-- Use on: `applications/<folder>/script.md` and spoken answers from `interview-prep.md` or `resume/stories.md`.
+- Use on: `applications/<folder>/script.md` and spoken answers from `interview-prep.md` or `master/stories.md`.
 - Never use on `resume.md` or `cover-letter.md`. Those are written text; use `humanize-prose` for the letter.
 - This skill sets delivery only. It never changes facts.
 

@@ -17,7 +17,7 @@ Output: `applications/<company>-<role>/criteria.md` in the format below.
 5. **Tag** each criterion: `can` (skills, knowledge), `will` (motivation, attitude) or `fit` (values, attributes).
 6. **Evidence level.** Read the wording against `references/criteria-glossary.md`. "Proven record" needs documented outcomes; "awareness of" needs only familiarity.
 7. **Keywords.** Collect tools, methods, domain terms, certifications, licences and soft skills in the ad's exact wording, most frequent first.
-8. **Map** each criterion to evidence in `resume/master-resume.md` and `resume/stories.md`. Mark it `strong`, `weak` or `gap`.
+8. **Map** each criterion to evidence in `master/master-resume.md` and the `Status: ready` stories in `master/stories.md` (drafts do not count as evidence). Mark it `strong`, `weak` or `gap`.
 9. **Gap interview.** For each vital criterion marked `weak` or `gap`, run the gap interview in `master-resume` (`references/gap-interview.md`). Update the evidence level afterwards.
 10. **Gap options.** For each criterion still marked `gap`, give the user these options and record their choice:
     - **Cover letter:** say how they are closing the gap (a course, a project, how fast they learned something similar)

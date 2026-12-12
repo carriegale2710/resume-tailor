@@ -7,8 +7,10 @@ description: Build or update the user's master resume, selling points and STAR s
 
 Two files hold everything about the user. Every application is cut from them. Keep them current so the user can apply quickly when an opportunity appears.
 
-- `resume/master-resume.md` - start from `templates/master-resume-template.md`
-- `resume/stories.md` - start from `templates/stories-template.md`
+- `master/master-resume.md` - start from `templates/master-resume-template.md`
+- `master/stories.md` - start from `templates/stories-template.md`
+
+**Migrating older files:** the previous plugin kept `resume/master-resume.md`, `resume/stories.md` and `resume/linkedin.md`. If any exist, ask the user, then copy each to `master/` (`master/linkedin.md` for the LinkedIn file) and leave the originals in place. Never overwrite a file already in `master/`; show both and ask which facts to keep.
 
 ## Building the master resume
 
@@ -62,7 +64,7 @@ When asked to review or improve the master, list its gaps, most blocking first:
 - Skills with no proficiency, or no task that proves them
 - Selling points with no proof
 - Fewer than 6 stories, or a key skill with no story
-- Dates or titles that differ from `resume/linkedin.md`
+- Dates or titles that differ from `master/linkedin.md`
 - Work from the last 6 months not yet recorded
 
 Show the top 5. Let the user pick. Run `references/gap-interview.md` on each.

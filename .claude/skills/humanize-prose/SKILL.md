@@ -42,9 +42,9 @@ Follow `AGENTS.md`. These win over any general humanizing advice:
 2. List the patterns found, with line numbers.
 3. Rewrite the affected sentences only. Leave sentences without patterns alone.
 4. Self-check: "What still reads as AI-written?" Fix what remains.
-5. Confirm no fact was added or removed by comparing claims before and after.
-6. Show the user the changes before writing them, unless they asked you to apply them.
-7. Hand off to `verify-claims`. It stays the final step.
+5. Confirm no fact was added or removed by comparing claims before and after. A revision that changes a fact fails.
+6. Show the user the changes before writing them, unless they asked you to apply them. Save it only if the user approves; once saved, report the revision's result as the file's current result.
+7. After final edit is confirmed, hand off to `verify-claims`. It stays the final step.
 
 ## Output
 

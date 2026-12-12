@@ -25,7 +25,7 @@ Run these steps in order. Skip a step only when its output exists and is current
 8. **Portfolio** - `portfolio-curator` writes `portfolio.md`, if the user has a portfolio and the role values one.
 9. **Lint** - `application-lint` on every document, with `--keywords criteria.md` for the resume. Fix every ERROR. Report remaining WARNs to the user.
 10. **Export** - `docx-export` for the resume, cover letter and selection criteria response.
-11. **Track** - add or update the application's row in `applications/tracker.md` (format below).
+11. **Track** - update the application's row in `applications/tracker.csv` with `bash scripts/set-status.sh <folder> <status>`. Never create `tracker.md` or a second tracker. Never set `ready` or `exported`.
 12. **Interview** - only when the user gets an interview. `interview-prep` writes `interview-prep.md`.
 
 Folder name: lowercase with hyphens, for example `applications/atlassian-graduate-software-engineer/`.
@@ -34,18 +34,13 @@ Folder name: lowercase with hyphens, for example `applications/atlassian-graduat
 
 ## Tracker
 
-`applications/tracker.md` (alternatively, use `tracker.csv` or `tracker.xslx`) lists every application, newest first:
+`applications/tracker.csv` lists every application (one row per folder; `id` is the folder name). Never create `tracker.md`.
 
-```markdown
-| Company | Role | Folder | Closing | Applied | Method | Status | Follow up | Notes |
-| ------- | ---- | ------ | ------- | ------- | ------ | ------ | --------- | ----- |
-```
+- **`status`:** build stage only (`pending`, `tailored`, `verified`, `ready`, `exported`). Set it with `scripts/set-status.sh`; never set `ready` or `exported`. Set `verified` only after `verify-claims` returns PASS on the current draft; otherwise leave `status` alone.
+- **`outcome`:** applied, interview, offer, rejected or withdrawn. Edit the row's `outcome` directly; leave `status` alone. Set `date_applied` once, when the application is submitted, and keep it on later outcome changes. `source` holds the method (portal, email, referral (name), speculative).
+- **Follow up:** no column. Derive it only for rows with `outcome` applied (submitted, awaiting a reply): about 2 weeks after `date_applied`, or after `closing_date` when `date_applied` is empty. None for interview, offer, rejected or withdrawn, or when `outcome` is empty. The user can clear or reschedule one.
 
-- **Method:** portal, email, referral (name), or speculative
-- **Status:** drafting, applied, interview, offer, rejected, or withdrawn
-- **Follow up:** the date to check in if there has been no reply, about 2 weeks after the closing date
-
-Update the row whenever the status changes. When the user asks what is due, list the rows whose closing or follow-up date has passed or falls within 3 days.
+Update the row whenever the outcome changes. When the user asks what is due, list the rows whose closing or follow-up date has passed or falls within 3 days.
 
 ## Hard rules
 

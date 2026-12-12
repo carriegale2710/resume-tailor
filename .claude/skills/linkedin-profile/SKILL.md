@@ -5,8 +5,8 @@ description: Write or refresh the user's LinkedIn headline, About section, exper
 
 # LinkedIn profile
 
-Input: `resume/master-resume.md`, `resume/stories.md`, `resume/portfolio-index.md` if it exists, and the kinds of roles the user is targeting.
-Output: `resume/linkedin.md`, with one section per profile section, ready to paste.
+Input: `master/master-resume.md`, `master/stories.md`, `resume/portfolio-index.md` if it exists, and the kinds of roles the user is targeting.
+Output: `master/linkedin.md`, with one section per profile section, ready to paste.
 
 LinkedIn is not tailored per application. Write it for the kind of role the user wants, using the words those ads use most, and in the profiles of people already in that role.
 
