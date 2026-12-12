@@ -10,6 +10,8 @@ Two files hold everything about the user. Every application is cut from them. Ke
 - `master/master-resume.md` - start from `templates/master-resume-template.md`
 - `master/stories.md` - start from `templates/stories-template.md`
 
+**Migrating older files:** the previous plugin kept `resume/master-resume.md`, `resume/stories.md` and `resume/linkedin.md`. If any exist, ask the user, then copy each to `master/` (`master/linkedin.md` for the LinkedIn file) and leave the originals in place. Never overwrite a file already in `master/`; show both and ask which facts to keep.
+
 ## Building the master resume
 
 Interview the user one section at a time: contact, education, experience, projects, skills, extras, then selling points.
