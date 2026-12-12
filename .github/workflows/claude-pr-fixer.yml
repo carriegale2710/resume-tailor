@@ -1,0 +1,38 @@
+name: Claude PR fixer
+
+# Stub: the logic lives in the shared reusable workflow
+#   carriegale2710/carriegale2710/.github/workflows/claude-pr-fixer.yml
+# This only works once that workflow is merged to main there.
+#
+# This file owns the triggers. pull_request "synchronize" is deliberately OFF
+# to save Actions minutes and Claude usage (every push would start a run).
+# Pause any PR with the "claude-pause" label.
+
+on:
+  pull_request:
+    types: [opened, reopened]
+  pull_request_review_comment:
+    types: [created]
+  workflow_run:
+    workflows: ["Tests"] # this repo's CI workflow (job shell-tests)
+    types: [completed]
+
+jobs:
+  fixer:
+    uses: carriegale2710/carriegale2710/.github/workflows/claude-pr-fixer.yml@main
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
+      checks: read
+      id-token: write
+    with:
+      setup-command: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends -y pandoc gawk jq
+        [ -d master ] || cp -r master-example master
+        [ -d applications ] || cp -r applications-example applications
+      test-command: bash tests/run-all.sh
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
