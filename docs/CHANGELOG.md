@@ -6,6 +6,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `verify-claims` ([#31](https://github.com/carriegale2710/resume-tailor/issues/31)): bracketed ad text in copied selection-criteria headings is no longer flagged as a placeholder; a figure whose evidence the user said is ready passes the private-content check; cover-letter motivation rewritten from narrative notes passes the consistency check; selection-criteria responses with no employer limit fail over 350 words per criterion; a FAIL resets `status` to `tailored` (resume) or `cover_letter_status` to `drafted` (cover letter).
+- `tests/test-verify-claims.sh` covers these cases with synthetic fixtures (skips without the `claude` CLI).
+
 ### Added
 
 - `resume-tailor` plugin: `.claude/` is the plugin root (`.claude/.claude-plugin/plugin.json`), listed by `.claude-plugin/marketplace.json` with `"source": "./.claude"`. Install: `/plugin marketplace add carriegale2710/resume-tailor`, then `/plugin install resume-tailor@resume-tailor`.
