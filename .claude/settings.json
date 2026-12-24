@@ -1,6 +1,8 @@
 {
   "permissions": {
-    "deny": ["Read(./.env)"]
+    "deny": [
+      "Read(./.env)"
+    ]
   },
   "hooks": {
     "PreToolUse": [
@@ -15,5 +17,8 @@
       }
     ]
   },
-  "ultracode": true
+  "ultracode": true,
+  "enabledPlugins": {
+    "dev-core@skills-library": true
+  }
 }
