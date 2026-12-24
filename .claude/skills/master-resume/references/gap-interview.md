@@ -45,5 +45,5 @@ If they say "nothing new", prompt: small improvements, process changes, new tool
 
 ## After the interview
 
-1. Add every new fact to `resume/master-resume.md`, and every new story to `resume/stories.md`, in the user's own words.
+1. Add every new fact to `master/master-resume.md`, and every new story to `master/stories.md`, in the user's own words.
 2. Update the criterion's evidence level in `criteria.md`.

@@ -1,6 +1,6 @@
 ---
 name: section-architect
-description: Decide which resume sections to include, what to call them, what order they go in, what to cut and how to format them, for a specific job. Use after decoding the job ad and before writing bullets.
+description: Decide which resume sections to include, what to call them, what order they go in, what to cut and how to format them, for a specific job, including ATS-friendly layout and tech or software engineering resumes. Use when tailoring a resume to a job, after decoding the job ad and before writing bullets.
 ---
 
 # Section architect
