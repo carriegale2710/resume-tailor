@@ -17,7 +17,7 @@ files+=(kind=ad)
 for f in "$dir"/*/job-description.md; do [ ! -f "$f" ] || files+=("$f"); done
 
 # The queue is read twice: ticked lines first, so order in the file does not matter.
-awk -v FPAT='([^,]*)|("([^"]|"")*")' '
+gawk -v FPAT='([^,]*)|("([^"]|"")*")' '
   # Comparison key only; the original URL is what gets printed.
   function norm(u,   host, path, query, n, i, p, keep) {
     sub(/#.*/, "", u); sub(/^[A-Za-z]+:\/\//, "", u)
@@ -31,21 +31,24 @@ awk -v FPAT='([^,]*)|("([^"]|"")*")' '
     if (host ~ /(^|\.)seek\./ && path ~ /\/job\/[0-9]+$/ || host == "linkedin.com" && path ~ /^\/jobs\/view\//) query = ""
     n = split(query, p, "&")
     for (i = 1; i <= n; i++)
-      if (p[i] != "" && tolower(p[i]) !~ /^(utm_[a-z]+|gclid|fbclid|gh_src|lever-source|trk|trackingid|refid)(=|$)/) keep = keep "&" p[i]
-    return host path keep
+      if (p[i] != "" && tolower(p[i]) !~ /^(utm_[a-z_]+|gclid|fbclid|gh_src|lever-source|trk|trackingid|refid)(=|$)/) keep = keep "&" p[i]
+    return host path (keep == "" ? "" : "?" substr(keep, 2))
   }
+  function done_status(id) { return status[id] ~ /^(verified|ready|exported)$/ }
+  # Several applications can share a URL: keep the most advanced one.
+  function link(key, id) { if (!(key in folder) || done_status(id) || !done_status(folder[key])) folder[key] = id }
   { sub(/\r$/, "") }
   kind == "tracker" && FNR == 1 { for (i = 1; i <= NF; i++) c[$i] = i; next }
   kind == "tracker" {
     id = $(c["id"]); src = $(c["source"]); gsub(/^"|"$/, "", src)
-    status[id] = $(c["status"])
-    if (src ~ /^https?:/) folder[norm(src)] = id
+    st = $(c["status"]); gsub(/^"|"$/, "", st); status[id] = st
+    if (src ~ /^https?:/) link(norm(src), id)
     next
   }
   kind == "ad" {
     if (FNR <= 5 && /^URL:[ \t]*http/) {
       sub(/^URL:[ \t]*/, ""); sub(/[ \t]+$/, "")
-      n = split(FILENAME, part, "/"); folder[norm($0)] = part[n - 1]
+      n = split(FILENAME, part, "/"); link(norm($0), part[n - 1])
     }
     next
   }
@@ -62,7 +65,7 @@ awk -v FPAT='([^,]*)|("([^"]|"")*")' '
     if (ticked || seen[key]++) next
     if (key in done) print "done\t" url "\t" done[key]
     else if (!(key in folder)) print "new\t" url
-    else print (status[folder[key]] ~ /^(verified|ready|exported)$/ ? "done" : "resume") "\t" url "\t" folder[key]
+    else print (done_status(folder[key]) ? "done" : "resume") "\t" url "\t" folder[key]
     next
   }
   kind == "open" && /https?:\/\/|^[ \t]*- \[ \]/ { print "queue.md:" FNR ": ignored, expected \"- [ ] <url>\"" > "/dev/stderr" }

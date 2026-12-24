@@ -18,6 +18,10 @@ id,company,role,source,status
 2026-01-half,Half,Dev,,pending
 2026-01-seek,"Seek, Co",Dev,https://www.seek.com.au/job/111?ref=search,exported
 2026-01-tail,Tail,Dev,https://jobs.test/tail,tailored
+2026-01-quoted,Quoted,Dev,https://jobs.test/quoted,"verified"
+2026-01-shared,Shared,Dev,https://jobs.test/shared,exported
+2026-02-shared,Shared,Dev,https://jobs.test/shared,pending
+2026-01-utm,Utm,Dev,https://jobs.test/utm?id=1,exported
 CSV
 
 cat > "$apps/queue.md" <<'MD'
@@ -31,6 +35,11 @@ cat > "$apps/queue.md" <<'MD'
 - [ ] https://jobs.test/half/
 - [ ] https://jobs.test/tail
 - [ ] https://seek.com.au/job/111?tracking=abc
+- [ ] https://jobs.test/quoted
+- [ ] https://jobs.test/shared
+- [ ] https://jobs.test/utm?id=1&utm_source_platform=email
+- [ ] https://jobs.test/job&code=2
+- [ ] https://jobs.test/job?code=2
 - [ ] https://jobs.test/again
 - [x] https://jobs.test/again -> 2026-01-again
 - [x] https://jobs.test/finished -> 2026-01-finished
@@ -43,15 +52,22 @@ expected="$(printf '%s\n' \
   $'resume\thttps://jobs.test/half/\t2026-01-half' \
   $'resume\thttps://jobs.test/tail\t2026-01-tail' \
   $'done\thttps://seek.com.au/job/111?tracking=abc\t2026-01-seek' \
+  $'done\thttps://jobs.test/quoted\t2026-01-quoted' \
+  $'done\thttps://jobs.test/shared\t2026-01-shared' \
+  $'done\thttps://jobs.test/utm?id=1&utm_source_platform=email\t2026-01-utm' \
+  $'new\thttps://jobs.test/job&code=2' \
+  $'new\thttps://jobs.test/job?code=2' \
   $'done\thttps://jobs.test/again\t2026-01-again')"
 
 check() {
   actual="$(bash "$repo_root/scripts/queue.sh" "$apps" 2> "$tmp_dir/err")" || fail "queue.sh failed ($1)"
   [[ "$actual" == "$expected" ]] || fail "Unexpected list ($1):"$'\n'"$actual"
-  [[ "$(cat "$tmp_dir/err")" == 'queue.md:14: ignored'* ]] || fail "Link without a checkbox should warn ($1)"
+  [[ "$(cat "$tmp_dir/err")" == 'queue.md:19: ignored'* ]] || fail "Link without a checkbox should warn ($1)"
 }
 check LF
-sed -i 's/$/\r/' "$apps/queue.md" "$apps/tracker.csv" "$apps/2026-01-half/job-description.md"
+for f in "$apps/queue.md" "$apps/tracker.csv" "$apps/2026-01-half/job-description.md"; do
+  sed 's/$/\r/' "$f" > "$f.crlf" && mv "$f.crlf" "$f"
+done
 check CRLF
 
 printf '```\n- [ ] https://jobs.test/lost\n' > "$apps/queue.md"
