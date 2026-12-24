@@ -53,7 +53,12 @@ gawk -v FPAT='([^,]*)|("([^"]|"")*")' '
     next
   }
   FNR == 1 { fence = 0 }
-  /^[ \t]*```/ { fence = !fence; fence_line = FNR; next }
+  match($0, /^[ \t]*(```+|~~~+)/) {
+    run = $0; sub(/^[ \t]*/, "", run); mark = substr(run, 1, 1); len = match(run, "[^" mark "]") ? RSTART - 1 : length(run)
+    if (!fence) { fence = 1; fch = mark; flen = len; fence_line = FNR; next }
+    if (mark == fch && len >= flen && run ~ "^" mark "+[ \t]*$") { fence = 0 }
+    next
+  }
   fence { next }
   match($0, /^[ \t]*- \[[ xX]\][ \t]+https?:\/\/[^ \t]+/) {
     split(substr($0, RSTART, RLENGTH), part, /\][ \t]+/)

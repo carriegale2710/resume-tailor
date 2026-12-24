@@ -32,6 +32,11 @@ cat > "$apps/queue.md" <<'MD'
 ```
 - [ ] https://jobs.test/inside-ad
 ```
+````
+```
+- [ ] https://jobs.test/ad-only
+```
+````
 - [ ] https://jobs.test/half/
 - [ ] https://jobs.test/tail
 - [ ] https://seek.com.au/job/111?tracking=abc
@@ -62,7 +67,7 @@ expected="$(printf '%s\n' \
 check() {
   actual="$(bash "$repo_root/scripts/queue.sh" "$apps" 2> "$tmp_dir/err")" || fail "queue.sh failed ($1)"
   [[ "$actual" == "$expected" ]] || fail "Unexpected list ($1):"$'\n'"$actual"
-  [[ "$(cat "$tmp_dir/err")" == 'queue.md:19: ignored'* ]] || fail "Link without a checkbox should warn ($1)"
+  [[ "$(cat "$tmp_dir/err")" == 'queue.md:23: ignored'* ]] || fail "Link without a checkbox should warn ($1)"
 }
 check LF
 for f in "$apps/queue.md" "$apps/tracker.csv" "$apps/2026-01-half/job-description.md"; do
