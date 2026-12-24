@@ -24,7 +24,7 @@ Finding, triaging and tailoring each application by hand is slow, and the search
 
 ## First slice: job link queue
 
-Ships before discovery and ranking. Tracked in [#38](https://github.com/carriegale2710/resume-tailor/issues/38); not built.
+Ships before discovery and ranking. Tracked in [#38](https://github.com/carriegale2710/resume-tailor/issues/38). Built so far: queue format and `scripts/queue.sh` (#39).
 
 The user pastes job links into `applications/queue.md`. A weekly Claude Desktop local scheduled task drafts a tailored, verified resume for each new link. No cover letters.
 

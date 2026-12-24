@@ -182,8 +182,21 @@ git add . && git commit -m "app: acme-frontend submitted" && git tag submit-YYYY
 
 Then update the `tracker.csv` row.
 
+### Queue job links
+
+Save links for later in `applications/queue.md` (copy `applications-example/queue.md` if you do not have one):
+
+```
+- [ ] https://example.com/jobs/1
+```
+
+- Seek and LinkedIn: use the job's own page link, and paste the ad text under it between two ` ``` ` lines.
+- Run `bash scripts/queue.sh` to see which links are new, half-finished or done.
+- After tailoring one by hand, tick it: `- [x] <url> -> <folder>`.
+
 ### Not built yet
 
+- **Weekly queue run:** nothing tailors queued links automatically yet ([#38](https://github.com/carriegale2710/resume-tailor/issues/38)). For now, take each link through the steps above.
 - **Page-count check:** `build.sh` does not fail above two pages. Check the .docx manually.
 
 ## Status flow
@@ -213,6 +226,12 @@ Then update the `tracker.csv` row.
 - Appends a `pending` row to `applications/tracker.csv`.
 - Names allow ASCII letters, numbers and hyphens only.
 - Refuses to overwrite a folder.
+
+### `scripts/queue.sh [applications-dir]`
+
+- Lists each unticked link in `applications/queue.md` once, as `new`, `resume` (application exists, not verified yet) or `done`.
+- Matches links to applications by the tracker `source` column and the `URL:` line in `job-description.md`, ignoring tracking parameters.
+- Skips text between ` ``` ` lines, so a pasted ad can sit under its link. Changes nothing.
 
 ### `scripts/build.sh [--tags a,b] [--md-only] <input.md>`
 
@@ -313,6 +332,7 @@ bash tests/run-all.sh
 | `test-build.sh`           | tag filtering, dropped private sections, `TODO` warning, `.env` header fill, missing-value errors |
 | `test-master-split.sh`    | master stops at section 6; metrics log, skills inventory, narrative notes and archive files exist |
 | `test-new-application.sh` | expected files, unsafe names rejected, duplicates refused, `pending` row added                    |
+| `test-queue.sh`           | queue links listed once as new, resume or done; pasted ads ignored; unclosed ad block fails       |
 | `test-set-status.sh`      | `set-status.sh` updates only the matching row; unknown statuses and missing rows rejected         |
 | `test-docx-export.sh`     | real .docx from a synthetic resume; skips without Pandoc                                          |
 | `test-tailor.sh`          | `tailor.sh` flow with a stub `claude`: JD capture, step order, verify loop and `skip`, export     |
@@ -336,14 +356,14 @@ resume-tailor/
 │   ├── agents/job-hunter.md       # end-to-end application agent
 │   └── skills/                    # <skill-name>/SKILL.md
 ├── .github/workflows/tests.yml
-├── applications/                  # tracker.csv, archive/, one YYYY-MM-company-role/ folder per application
+├── applications/                  # tracker.csv, queue.md, archive/, one YYYY-MM-company-role/ folder per application
 ├── master/                        # master-resume.md, metrics-log.csv, skills-inventory.csv, narrative-notes.md, archive.md, tags.md
 ├── applications-example/          # empty template: rename to applications/ (see Setup)
 ├── master-example/                # blank fill-in template: rename to master/ (see Setup)
 ├── tailoring-rules/               # every-resume.md, by-role/ and by-company/ checklists
 ├── templates/                     # resume, cover letter, emails, LinkedIn/GitHub profile, case study, about me; *-reference.docx (Word styles)
 ├── examples/                      # job-desc-samples/
-├── scripts/                       # build.sh, new-application.sh, set-status.sh, tailor.sh
+├── scripts/                       # build.sh, new-application.sh, queue.sh, set-status.sh, tailor.sh
 ├── tests/                         # run-all.sh, test-*.sh, fixtures/ (dummy master, side files, resume, sample application)
 └── docs/                          # PRODUCT-SPEC.md, research/
 ```
