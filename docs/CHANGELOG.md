@@ -15,9 +15,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `resume-tailor` plugin: `.claude/` is the plugin root (`.claude/.claude-plugin/plugin.json`), listed by `.claude-plugin/marketplace.json` with `"source": "./.claude"`. Install: `/plugin marketplace add carriegale2710/resume-tailor`, then `/plugin install resume-tailor@resume-tailor`.
 - Upstream history (`skills-library`, now merged here): `resume` plugin 1.5.0 added skills `tracker-intake`, `job-fit`, `resume-import`, `star-stories`, `resume-drafter`, `verify-claims` and `resume-orchestrator`, plus a common interview questions reference for `interview-prep` ([#34](https://github.com/carriegale2710/skills-library/pull/34)).
+- `docs/DECISIONS.md`, `docs/TODO.md` and `.claude/README.md`.
 
 ### Changed
 
+- `CHANGELOG.md` moved to `docs/`.
+- `.claude/settings.json` enables `dev-core@skills-library`.
+- `docs/WEEKLY-HUNT-PRD.md`: weekly hunt runs locally on gitignored data, with safeguards for master edits and undo ([#27](https://github.com/carriegale2710/resume-tailor/pull/27), [#28](https://github.com/carriegale2710/resume-tailor/pull/28)).
 - `.claude/` is now the single source of the skills and the `job-hunter` agent; they are no longer kept in `skills-library`. Newer upstream versions were merged in ([#34](https://github.com/carriegale2710/skills-library/pull/34)); the rules kept are recorded in `DECISIONS.md`.
 - `humanize-prose`: saves only on user approval and hands off to `verify-claims` after the final edit is confirmed.
 - `resume-orchestrator` allows `build.sh --md-only`; the docx build stays banned.
