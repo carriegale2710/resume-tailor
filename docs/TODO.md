@@ -6,6 +6,8 @@
 
 See `ISSUES.md` for open repo issues.
 
+- [ ] Job link queue: paste links into `applications/queue.md`, get tailored resumes weekly ([#38](https://github.com/carriegale2710/resume-tailor/issues/38); sub-issues #39-#44). Start with [#39](https://github.com/carriegale2710/resume-tailor/issues/39).
+
 ## Pending decisions
 
 Decide these before working on the issues they block. Recommendations are proposals, not decisions. When decided, move the entry to `DECISIONS.md` (Final) with the date and reason.
