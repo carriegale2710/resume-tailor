@@ -22,6 +22,23 @@ Finding, triaging and tailoring each application by hand is slow, and the search
 - Logged-in scraping of saved-job lists on any board.
 - Adopting a third-party job-search framework wholesale.
 
+## First slice: job link queue
+
+Ships before discovery and ranking. Tracked in [#38](https://github.com/carriegale2710/resume-tailor/issues/38); not built.
+
+The user pastes job links into `applications/queue.md`. A weekly Claude Desktop local scheduled task drafts a tailored, verified resume for each new link. No cover letters.
+
+For this slice it replaces two parts of this PRD: the Gmail `jobs` label (user-shared links) and `tailor.sh --unattended` (a `tailor-queue` skill runs the jobs instead). The later weekly hunt reuses that skill.
+
+| Order | Ticket |
+| --- | --- |
+| 1 | [#39](https://github.com/carriegale2710/resume-tailor/issues/39) queue format, parsing, dedupe |
+| 1 | [#40](https://github.com/carriegale2710/resume-tailor/issues/40) fetch ads safely (Seek and LinkedIn: pasted ad text only; other sites: fetch, paste if that fails) |
+| 1 | [#41](https://github.com/carriegale2710/resume-tailor/issues/41) unattended mode for skills |
+| 1 | [#43](https://github.com/carriegale2710/resume-tailor/issues/43) guardrails and `AGENTS.md` rules |
+| 2 | [#42](https://github.com/carriegale2710/resume-tailor/issues/42) `tailor-queue` skill (after #39, #40, #41) |
+| 3 | [#44](https://github.com/carriegale2710/resume-tailor/issues/44) scheduled task and end-to-end run (after #42, #43) |
+
 ## Success metrics (after 4 weekly runs)
 
 | Metric | Target | Source |
