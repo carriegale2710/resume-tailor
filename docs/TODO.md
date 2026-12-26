@@ -6,7 +6,7 @@
 
 See `ISSUES.md` for open repo issues.
 
-- [ ] Job link queue: paste links into `applications/queue.md`, get tailored resumes weekly ([#38](https://github.com/carriegale2710/resume-tailor/issues/38); sub-issues #39-#44). Start with [#39](https://github.com/carriegale2710/resume-tailor/issues/39).
+- [ ] Job link queue: paste links into `applications/queue.md`, get tailored resumes weekly ([#38](https://github.com/carriegale2710/resume-tailor/issues/38); sub-issues #39-#44). #39 is built; next is [#40](https://github.com/carriegale2710/resume-tailor/issues/40).
 
 ## Pending decisions
 
