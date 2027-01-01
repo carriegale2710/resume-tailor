@@ -46,6 +46,7 @@ Run the skills in this order (see `AGENTS.md` and the repo's [Workflow](../READM
 | Component                          | What it does                                                                                                          |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `agents/job-hunter.md`             | Runs a full application end to end. Its export step conflicts with `AGENTS.md`; use `scripts/build.sh` instead        |
+| `agents/ad-fetcher.md`             | Fetches one job ad word for word. No file access; never used for Seek or LinkedIn                                    |
 | `skills/tracker-intake`            | Fills an application's `tracker.csv` row from the job ad                                                              |
 | `skills/job-fit`                   | Quick apply, stretch or skip verdict on a job ad against the master                                                   |
 | `skills/resume-orchestrator`       | Runs decode, draft, lint, checklist review and verify for the resume                                                  |
