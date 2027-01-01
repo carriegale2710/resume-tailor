@@ -28,6 +28,7 @@ cat > "$apps/queue.md" <<'MD'
 ```
 - [ ] https://jobs.test/inside-ad
 ```
+- [ ] https://au.linkedin.com/jobs/view/5
 - [ ] https://jobs.test/half/
 - [ ] https://jobs.test/tail
 - [ ] https://seek.com.au/job/111?tracking=abc
@@ -38,8 +39,9 @@ https://jobs.test/no-checkbox
 MD
 
 expected="$(printf '%s\n' \
-  $'new\thttps://jobs.test/a?id=1&utm_source=x' \
-  $'new\thttps://jobs.test/a?id=2' \
+  $'new\thttps://jobs.test/a?id=1&utm_source=x\tfetch' \
+  $'new\thttps://jobs.test/a?id=2\tpasted' \
+  $'new\thttps://au.linkedin.com/jobs/view/5\tpaste' \
   $'resume\thttps://jobs.test/half/\t2026-01-half' \
   $'resume\thttps://jobs.test/tail\t2026-01-tail' \
   $'done\thttps://seek.com.au/job/111?tracking=abc\t2026-01-seek' \
@@ -48,7 +50,10 @@ expected="$(printf '%s\n' \
 check() {
   actual="$(bash "$repo_root/scripts/queue.sh" "$apps" 2> "$tmp_dir/err")" || fail "queue.sh failed ($1)"
   [[ "$actual" == "$expected" ]] || fail "Unexpected list ($1):"$'\n'"$actual"
-  [[ "$(cat "$tmp_dir/err")" == 'queue.md:14: ignored'* ]] || fail "Link without a checkbox should warn ($1)"
+  [[ "$(bash "$repo_root/scripts/queue.sh" --ad 'https://jobs.test/a?id=2' "$apps")" == '- [ ] https://jobs.test/inside-ad' ]] ||
+    fail "--ad should print the pasted text ($1)"
+  if bash "$repo_root/scripts/queue.sh" --ad https://jobs.test/tail "$apps" >/dev/null 2>&1; then fail "--ad without pasted text should fail ($1)"; fi
+  [[ "$(cat "$tmp_dir/err")" == 'queue.md:15: ignored'* ]] || fail "Link without a checkbox should warn ($1)"
 }
 check LF
 sed -i 's/$/\r/' "$apps/queue.md" "$apps/tracker.csv" "$apps/2026-01-half/job-description.md"
